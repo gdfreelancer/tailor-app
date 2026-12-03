@@ -53,7 +53,7 @@ class _ShopSetupScreenState extends State<ShopSetupScreen> {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .45), borderRadius: BorderRadius.circular(20)),
                 child: const Row(children: [
-                  Icon(FontAwesomeIcons.store, color: AppColors.brown, size: 26),
+                  FaIcon(FontAwesomeIcons.store, color: AppColors.brown, size: 26),
                   SizedBox(width: 14),
                   Expanded(child: Text('Your shop profile\nYou can update these details anytime.', style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.deepBrown))),
                 ]),

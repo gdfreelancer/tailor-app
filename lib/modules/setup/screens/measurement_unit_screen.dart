@@ -47,7 +47,7 @@ class _MeasurementUnitScreenState extends State<MeasurementUnitScreen> {
           Container(width: 58, height: 58, alignment: Alignment.center, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(17)), child: Text(symbol, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.brown))),
           const SizedBox(width: 15),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), const SizedBox(height: 4), Text(subtitle, style: const TextStyle(color: AppColors.muted, fontSize: 12))])),
-          Icon(selected ? FontAwesomeIcons.circleDot : FontAwesomeIcons.circle, color: AppColors.brown),
+          FaIcon(selected ? FontAwesomeIcons.circleDot : FontAwesomeIcons.circle, color: AppColors.brown),
         ]),
       ),
     );

@@ -65,7 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               height: 142,
                               width: 142,
                               decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(42)),
-                              child: Icon(data.icon, size: 58, color: AppColors.brown),
+                              child: FaIcon(data.icon, size: 58, color: AppColors.brown),
                             ),
                           ),
                         ),
@@ -98,7 +98,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     _controller.nextPage(duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
                   }
                 },
-                icon: const Icon(FontAwesomeIcons.arrowRight, size: 14, color: Colors.white),
+                icon: const FaIcon(FontAwesomeIcons.arrowRight, size: 14, color: Colors.white),
               ),
             ],
           ),
@@ -110,7 +110,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
 class _OnboardingData {
   const _OnboardingData(this.icon, this.title, this.description);
-  final IconData icon;
+  final FaIconData icon;
   final String title;
   final String description;
 }

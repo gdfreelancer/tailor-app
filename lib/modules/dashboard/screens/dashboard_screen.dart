@@ -60,7 +60,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     InkWell(
                       onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())); await _loadShop(); },
                       borderRadius: BorderRadius.circular(16),
-                      child: Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)), child: const Icon(FontAwesomeIcons.gear, size: 18, color: AppColors.deepBrown)),
+                      child: Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)), child: const FaIcon(FontAwesomeIcons.gear, size: 18, color: AppColors.deepBrown)),
                     ),
                   ]),
                   const SizedBox(height: 24),
@@ -76,7 +76,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const Text('A better day starts\nwith a perfect stitch.', style: TextStyle(color: Colors.white, fontSize: 22, height: 1.25, fontWeight: FontWeight.w900)),
                       const SizedBox(height: 18),
                       Row(children: [
-                        const Icon(FontAwesomeIcons.scissors, size: 17, color: Color(0xFFEAD6C2)),
+                        const FaIcon(FontAwesomeIcons.scissors, size: 17, color: Color(0xFFEAD6C2)),
                         const SizedBox(width: 9),
                         const Text('Your tailoring journey starts here', style: TextStyle(color: Color(0xFFF3E7DC), fontSize: 11)),
                       ]),
@@ -108,7 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Wrap(spacing: 10, runSpacing: 10, children: [
                     _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Customers', onTap: _openCustomers),
                     const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
-                    const _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
+                    _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
                     _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
                     _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
                     _QuickAction(icon: FontAwesomeIcons.receipt, title: 'Expenses', onTap: _openFinances),
@@ -122,7 +122,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.border)),
                     child: const Row(children: [
-                      Icon(FontAwesomeIcons.cloudArrowDown, color: AppColors.olive, size: 20),
+                      FaIcon(FontAwesomeIcons.cloudArrowDown, color: AppColors.olive, size: 20),
                       SizedBox(width: 12),
                       Expanded(child: Text('Offline-first workspace', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
                       Text('READY', style: TextStyle(color: AppColors.olive, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1)),
@@ -217,7 +217,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(items[index].$1, size: 17, color: selected ? AppColors.brown : AppColors.muted),
+                  FaIcon(items[index].$1, size: 17, color: selected ? AppColors.brown : AppColors.muted),
                   const SizedBox(height: 4),
                   Text(items[index].$2, style: TextStyle(fontSize: 9, fontWeight: selected ? FontWeight.w800 : FontWeight.w600, color: selected ? AppColors.brown : AppColors.muted)),
                 ],
@@ -233,13 +233,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
 class _OverviewCard extends StatelessWidget {
   const _OverviewCard({required this.icon, required this.label, required this.value, required this.tone});
-  final IconData icon; final String label; final String value; final Color tone;
+  final FaIconData icon; final String label; final String value; final Color tone;
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(19), border: Border.all(color: AppColors.border)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Icon(icon, color: tone, size: 17),
+          FaIcon(icon, color: tone, size: 17),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
             Text(label, style: const TextStyle(fontSize: 10, color: AppColors.muted)),
@@ -250,7 +250,7 @@ class _OverviewCard extends StatelessWidget {
 
 class _QuickAction extends StatelessWidget {
   const _QuickAction({required this.icon, required this.title, this.onTap});
-  final IconData icon; final String title; final VoidCallback? onTap;
+  final FaIconData icon; final String title; final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
@@ -260,7 +260,7 @@ class _QuickAction extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
         child: Row(children: [
-          Icon(icon, size: 15, color: AppColors.brown),
+          FaIcon(icon, size: 15, color: AppColors.brown),
           const SizedBox(width: 9),
           Expanded(child: Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700))),
         ]),

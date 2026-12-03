@@ -48,7 +48,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                   Container(width: 46, height: 46, alignment: Alignment.center, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(14)), child: Text(item.$2, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
                   const SizedBox(width: 14),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(item.$3, style: const TextStyle(fontWeight: FontWeight.w800)), Text(item.$2, style: const TextStyle(color: AppColors.muted, fontSize: 12))])),
-                  Icon(selected ? FontAwesomeIcons.circleDot : FontAwesomeIcons.circle, color: selected ? AppColors.brown : AppColors.taupe),
+                  FaIcon(selected ? FontAwesomeIcons.circleDot : FontAwesomeIcons.circle, color: selected ? AppColors.brown : AppColors.taupe),
                 ]),
               ),
             );
