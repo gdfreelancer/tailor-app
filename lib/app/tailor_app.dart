@@ -20,6 +20,7 @@ class TailorApp extends StatefulWidget {
 
 class _TailorAppState extends State<TailorApp> {
   final PreferencesService _preferences = PreferencesService();
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   bool _splashFinished = false;
   bool _setupComplete = false;
   bool _loading = true;
@@ -47,6 +48,7 @@ class _TailorAppState extends State<TailorApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Tailor Wala',
+      navigatorKey: _navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       home: _loading
@@ -62,13 +64,24 @@ class _TailorAppState extends State<TailorApp> {
   }
 
   void _openSettings() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null) return;
+    navigator.push(
+      MaterialPageRoute(builder: (_) => SettingsScreen(onResetSetup: _resetSetup)),
     );
   }
 
+  Future<void> _resetSetup() async {
+    await _preferences.resetSetup();
+    if (!mounted) return;
+    setState(() => _setupComplete = false);
+    _navigatorKey.currentState?.popUntil((route) => route.isFirst);
+  }
+
   void _push(Widget screen) {
-    Navigator.of(context).push(
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null) return;
+    navigator.push(
       MaterialPageRoute(
         builder: (_) => screen,
       ),

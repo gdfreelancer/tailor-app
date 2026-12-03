@@ -10,7 +10,8 @@ import 'shop_profile_screen.dart';
 import '../../reminders/screens/reminders_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.onResetSetup});
+  final Future<void> Function()? onResetSetup;
   @override State<SettingsScreen> createState() => _SettingsScreenState();
 }
 class _SettingsScreenState extends State<SettingsScreen> {
@@ -53,10 +54,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 16),
             TextButton(
               onPressed: () async {
-                await PreferencesService().resetSetup();
-                if (context.mounted) {
-                  Navigator.of(context).popUntil((route) => route.isFirst);
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Setup reset. Restart the app to see onboarding again.')));
+                if (widget.onResetSetup != null) {
+                  await widget.onResetSetup!();
+                } else {
+                  await PreferencesService().resetSetup();
+                  if (context.mounted) {
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  }
                 }
               },
               child: const Text('Reset onboarding setup', style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.w700)),

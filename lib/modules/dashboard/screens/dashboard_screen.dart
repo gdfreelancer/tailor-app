@@ -58,7 +58,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Text(_shopName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
                     ])),
                     InkWell(
-                      onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())); await _loadShop(); },
+                      onTap: widget.onOpenSettings,
                       borderRadius: BorderRadius.circular(16),
                       child: Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)), child: const FaIcon(FontAwesomeIcons.gear, size: 18, color: AppColors.deepBrown)),
                     ),
