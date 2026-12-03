@@ -19,7 +19,6 @@ import '../../inventory/screens/inventory_dashboard_screen.dart';
 import '../../staff/screens/staff_dashboard_screen.dart';
 import '../../reports/screens/reports_dashboard_screen.dart';
 import '../../reminders/screens/reminders_screen.dart';
-import '../../settings/screens/settings_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
