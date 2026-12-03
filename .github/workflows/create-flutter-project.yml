@@ -20,23 +20,23 @@ jobs:
         with:
           channel: stable
 
-      - name: Create Flutter project
-        run: flutter create tailor
+      - name: Create Flutter project in repository root
+        run: flutter create .
 
       - name: Commit Flutter project to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tailor/
+          git add -A
           if git diff --cached --quiet; then
-            echo "No new Flutter project changes to commit."
+            echo "No Flutter project changes to commit."
           else
-            git commit -m "Create Flutter project"
+            git commit -m "Create Flutter project in repository root"
             git push
           fi
 
       - name: Package Flutter project
-        run: zip -r tailor.zip tailor
+        run: zip -r tailor.zip . -x ".git/*" ".github/*" "tailor.zip"
 
       - name: Upload Flutter project artifact
         uses: actions/upload-artifact@v4
