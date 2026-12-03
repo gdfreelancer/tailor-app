@@ -41,8 +41,8 @@ class DocumentPreviewScreen extends StatelessWidget {
       const Divider(height: 26), const Center(child: Text('Thank you for choosing us!', style: TextStyle(color: AppColors.brown, fontSize: 11, fontWeight: FontWeight.w800))),
     ])),
     const SizedBox(height: 16),
-    FilledButton.icon(onPressed: () => DocumentExportService.sharePdf(title: title, rows: [['Field', 'Details'], ...rows]), icon: const Icon(FontAwesomeIcons.shareNodes, size: 15), label: const Text('Export / Share PDF')),
+    FilledButton.icon(onPressed: () => DocumentExportService.sharePdf(title: title, rows: [['Field', 'Details'], ...rows]), icon: const FaIcon(FontAwesomeIcons.shareNodes, size: 15), label: const Text('Export / Share PDF')),
     const SizedBox(height: 8),
-    OutlinedButton.icon(onPressed: () => DocumentExportService.printPdf(title: title, rows: [['Field', 'Details'], ...rows]), icon: const Icon(FontAwesomeIcons.print, size: 15), label: const Text('Print document')),
+    OutlinedButton.icon(onPressed: () => DocumentExportService.printPdf(title: title, rows: [['Field', 'Details'], ...rows]), icon: const FaIcon(FontAwesomeIcons.print, size: 15), label: const Text('Print document')),
   ]));
 }

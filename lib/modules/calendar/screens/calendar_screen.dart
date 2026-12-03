@@ -19,18 +19,18 @@ class _CalendarScreenState extends State<CalendarScreen>{
   final today=day(DateTime.now()), all=OrderStore.instance.orders.where((o)=>o.status!='Cancelled').toList();
   final upcoming=all.where((o)=>o.status!='Delivered'&&!day(o.deliveryDate).isBefore(today)).length;
   final overdue=all.where((o)=>o.status!='Delivered'&&day(o.deliveryDate).isBefore(today)).length;
-  return Scaffold(appBar:AppBar(title:const Text('Calendar',style:TextStyle(fontWeight:FontWeight.w900)),actions:[IconButton(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DeliveryListScreen())),icon:const Icon(FontAwesomeIcons.listCheck,size:17,color:AppColors.brown))]),
+  return Scaffold(appBar:AppBar(title:const Text('Calendar',style:TextStyle(fontWeight:FontWeight.w900)),actions:[IconButton(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DeliveryListScreen())),icon:const FaIcon(FontAwesomeIcons.listCheck,size:17,color:AppColors.brown))]),
    body:ListView(padding:const EdgeInsets.all(18),children:[
     Row(children:[metric('Upcoming',upcoming,AppColors.olive),const SizedBox(width:8),metric('Overdue',overdue,AppColors.danger),const SizedBox(width:8),metric('Orders',all.length,AppColors.brown)]),
     const SizedBox(height:18),
-    Row(children:[Expanded(child:Text(monthName(month.month)+' '+month.year.toString(),style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900))),IconButton(onPressed:()=>setState(()=>month=DateTime(month.year,month.month-1)),icon:const Icon(FontAwesomeIcons.chevronLeft,size:13)),IconButton(onPressed:()=>setState(()=>month=DateTime(month.year,month.month+1)),icon:const Icon(FontAwesomeIcons.chevronRight,size:13))]),
+    Row(children:[Expanded(child:Text(monthName(month.month)+' '+month.year.toString(),style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900))),IconButton(onPressed:()=>setState(()=>month=DateTime(month.year,month.month-1)),icon:const FaIcon(FontAwesomeIcons.chevronLeft,size:13)),IconButton(onPressed:()=>setState(()=>month=DateTime(month.year,month.month+1)),icon:const FaIcon(FontAwesomeIcons.chevronRight,size:13))]),
     SegmentedButton<String>(segments:const[ButtonSegment(value:'Month',label:Text('Month')),ButtonSegment(value:'Week',label:Text('Week')),ButtonSegment(value:'Day',label:Text('Day'))],selected:{mode},onSelectionChanged:(v)=>setState(()=>mode=v.first)),
     const SizedBox(height:12),if(mode=='Month') monthGrid() else period(),
     const SizedBox(height:18),
     Text('Schedule • '+selected.day.toString()+' '+monthName(selected.month),style:const TextStyle(fontSize:16,fontWeight:FontWeight.w900)),
     const SizedBox(height:9),
     if(dayOrders.isEmpty) const Padding(padding:EdgeInsets.all(25),child:Text('No orders scheduled for this day.',textAlign:TextAlign.center,style:TextStyle(color:AppColors.muted,fontSize:12)))
-    else ...dayOrders.map((o)=>Card(color:AppColors.surface,child:ListTile(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>DeliveryDetailsScreen(orderId:o.id)));if(mounted)setState((){});},leading:const Icon(FontAwesomeIcons.scissors,color:AppColors.brown,size:16),title:Text(OrderStore.instance.customerName(o.customerId),style:const TextStyle(fontWeight:FontWeight.w800,fontSize:12)),subtitle:Text(o.id+' • '+o.items.map((e)=>e.garment).join(', '),style:const TextStyle(fontSize:10)),trailing:const Icon(FontAwesomeIcons.chevronRight,size:11))))
+    else ...dayOrders.map((o)=>Card(color:AppColors.surface,child:ListTile(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>DeliveryDetailsScreen(orderId:o.id)));if(mounted)setState((){});},leading:const FaIcon(FontAwesomeIcons.scissors,color:AppColors.brown,size:16),title:Text(OrderStore.instance.customerName(o.customerId),style:const TextStyle(fontWeight:FontWeight.w800,fontSize:12)),subtitle:Text(o.id+' • '+o.items.map((e)=>e.garment).join(', '),style:const TextStyle(fontSize:10)),trailing:const FaIcon(FontAwesomeIcons.chevronRight,size:11))))
    ]));
  }
  Widget monthGrid(){
