@@ -74,8 +74,8 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     if (customer == null) return const Scaffold(body: Center(child: Text('Customer not found')));
     return Scaffold(
       appBar: AppBar(title: const Text('Customer details', style: TextStyle(fontWeight: FontWeight.w900)), actions: [
-        IconButton(onPressed: _edit, icon: const Icon(FontAwesomeIcons.penToSquare, size: 17, color: AppColors.brown)),
-        IconButton(onPressed: _delete, icon: const Icon(FontAwesomeIcons.trashCan, size: 16, color: AppColors.danger)),
+        IconButton(onPressed: _edit, icon: const FaIcon(FontAwesomeIcons.penToSquare, size: 17, color: AppColors.brown)),
+        IconButton(onPressed: _delete, icon: const FaIcon(FontAwesomeIcons.trashCan, size: 16, color: AppColors.danger)),
       ]),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 30), children: [
         Container(padding: const EdgeInsets.all(19), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(22), border: Border.all(color: AppColors.border)), child: Column(children: [
@@ -97,14 +97,14 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
           Text('${customer.measurements.length} saved', style: const TextStyle(fontSize: 10, color: AppColors.muted)),
         ]),
         const SizedBox(height: 12),
-        AppButton(label: 'Add measurement profile', onPressed: _addMeasurement, icon: const Icon(FontAwesomeIcons.rulerCombined, size: 14, color: Colors.white)),
+        AppButton(label: 'Add measurement profile', onPressed: _addMeasurement, icon: const FaIcon(FontAwesomeIcons.rulerCombined, size: 14, color: Colors.white)),
         const SizedBox(height: 10),
         OutlinedButton.icon(
           onPressed: () async {
             await Navigator.push(context, MaterialPageRoute(builder: (_) => MeasurementListScreen(customerId: customer.id)));
             if (mounted) setState(() {});
           },
-          icon: const Icon(FontAwesomeIcons.list, size: 14),
+          icon: const FaIcon(FontAwesomeIcons.list, size: 14),
           label: const Text('View measurement history'),
           style: OutlinedButton.styleFrom(foregroundColor: AppColors.brown, side: const BorderSide(color: AppColors.border), minimumSize: const Size.fromHeight(48)),
         ),
@@ -126,7 +126,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 if (mounted) setState(() {});
               },
               child: Padding(padding: const EdgeInsets.all(13), child: Row(children: [
-                const Icon(FontAwesomeIcons.scissors, color: AppColors.brown, size: 15),
+                const FaIcon(FontAwesomeIcons.scissors, color: AppColors.brown, size: 15),
                 const SizedBox(width: 10),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(order.id, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900)),
@@ -156,11 +156,11 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     );
   }
 
-  Widget _historyPlaceholder(IconData icon, String title, String description) => Container(
+  Widget _historyPlaceholder(FaIconData icon, String title, String description) => Container(
     padding: const EdgeInsets.all(15),
     decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
     child: Row(children: [
-      Container(width: 38, height: 38, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(12)), child: Icon(icon, size: 15, color: AppColors.muted)),
+      Container(width: 38, height: 38, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(12)), child: FaIcon(icon, size: 15, color: AppColors.muted)),
       const SizedBox(width: 11),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
@@ -170,8 +170,8 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     ]),
   );
 
-  Widget _info(IconData icon, String value) => Padding(padding: const EdgeInsets.only(top: 12), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Icon(icon, size: 13, color: AppColors.muted),
+  Widget _info(FaIconData icon, String value) => Padding(padding: const EdgeInsets.only(top: 12), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    FaIcon(icon, size: 13, color: AppColors.muted),
     const SizedBox(width: 11),
     Expanded(child: Text(value, style: const TextStyle(fontSize: 12, color: AppColors.deepBrown))),
   ]));

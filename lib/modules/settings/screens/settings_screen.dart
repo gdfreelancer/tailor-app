@@ -27,7 +27,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(color: AppColors.deepBrown, borderRadius: BorderRadius.circular(22)),
               child: Row(children: [
-                const Icon(FontAwesomeIcons.shop, color: Color(0xFFEAD6C2), size: 25),
+                const FaIcon(FontAwesomeIcons.shop, color: Color(0xFFEAD6C2), size: 25),
                 const SizedBox(width: 14),
                 Expanded(child: Text('$_shopName\nPersonalize your shop workspace', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, height: 1.5))),
               ]),
@@ -72,14 +72,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
 class _SettingTile extends StatelessWidget {
   const _SettingTile({required this.icon, required this.title, required this.subtitle, this.onTap});
-  final IconData icon; final String title; final String subtitle; final VoidCallback? onTap;
+  final FaIconData icon; final String title; final String subtitle; final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => ListTile(
         onTap: onTap,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-        leading: Container(width: 42, height: 42, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(14)), child: Icon(icon, size: 16, color: AppColors.brown)),
+        leading: Container(width: 42, height: 42, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(14)), child: FaIcon(icon, size: 16, color: AppColors.brown)),
         title: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
         subtitle: Text(subtitle, style: const TextStyle(fontSize: 10, color: AppColors.muted)),
-        trailing: const Icon(FontAwesomeIcons.chevronRight, size: 12, color: AppColors.taupe),
+        trailing: const FaIcon(FontAwesomeIcons.chevronRight, size: 12, color: AppColors.taupe),
       );
 }

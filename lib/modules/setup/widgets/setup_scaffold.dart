@@ -34,7 +34,7 @@ class SetupScaffold extends StatelessWidget {
                           onTap: () => Navigator.maybePop(context),
                           child: const Padding(
                             padding: EdgeInsets.all(8),
-                            child: Icon(FontAwesomeIcons.arrowLeft, size: 16, color: AppColors.deepBrown),
+                            child: FaIcon(FontAwesomeIcons.arrowLeft, size: 16, color: AppColors.deepBrown),
                           ),
                         ),
                         const Spacer(),

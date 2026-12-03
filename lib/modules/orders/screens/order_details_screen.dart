@@ -94,8 +94,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     final customer = CustomerStore.instance.find(order.customerId);
     return Scaffold(
       appBar: AppBar(title: const Text('Order details', style: TextStyle(fontWeight: FontWeight.w900)), actions: [
-        IconButton(onPressed: _edit, icon: const Icon(FontAwesomeIcons.penToSquare, size: 16, color: AppColors.brown)),
-        IconButton(onPressed: _delete, icon: const Icon(FontAwesomeIcons.trashCan, size: 15, color: AppColors.danger)),
+        IconButton(onPressed: _edit, icon: const FaIcon(FontAwesomeIcons.penToSquare, size: 16, color: AppColors.brown)),
+        IconButton(onPressed: _delete, icon: const FaIcon(FontAwesomeIcons.trashCan, size: 15, color: AppColors.danger)),
       ]),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 5, 20, 32), children: [
         Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(gradient: const LinearGradient(colors: [AppColors.deepBrown, AppColors.brown]), borderRadius: BorderRadius.circular(22)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -116,7 +116,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             const Text('Current status', style: TextStyle(fontSize: 10, color: AppColors.muted)),
             const SizedBox(height: 4), Text(order.status, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
           ])),
-          OutlinedButton.icon(onPressed: _changeStatus, icon: const Icon(FontAwesomeIcons.arrowsRotate, size: 12), label: const Text('Update')),
+          OutlinedButton.icon(onPressed: _changeStatus, icon: const FaIcon(FontAwesomeIcons.arrowsRotate, size: 12), label: const Text('Update')),
         ]),
         const SizedBox(height: 18),
         _section('Garment items'),
@@ -139,9 +139,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         _summaryRow('Balance due', PaymentStore.instance.balanceFor(order), strong: true),
         const SizedBox(height: 12),
         Row(children: [
-          Expanded(child: ElevatedButton.icon(onPressed: PaymentStore.instance.balanceFor(order) > 0 ? () => _openPayment() : null, icon: const Icon(FontAwesomeIcons.wallet, size: 13), label: const Text('Collect payment'))),
+          Expanded(child: ElevatedButton.icon(onPressed: PaymentStore.instance.balanceFor(order) > 0 ? () => _openPayment() : null, icon: const FaIcon(FontAwesomeIcons.wallet, size: 13), label: const Text('Collect payment'))),
           const SizedBox(width: 9),
-          Expanded(child: OutlinedButton.icon(onPressed: order.advance + order.additionalPaid > order.refunded ? () => _openPayment(refund: true) : null, icon: const Icon(FontAwesomeIcons.arrowRotateLeft, size: 13), label: const Text('Refund'))),
+          Expanded(child: OutlinedButton.icon(onPressed: order.advance + order.additionalPaid > order.refunded ? () => _openPayment(refund: true) : null, icon: const FaIcon(FontAwesomeIcons.arrowRotateLeft, size: 13), label: const Text('Refund'))),
         ]),
         const SizedBox(height: 18),
         _section('Delivery date'),
@@ -157,10 +157,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           else _infoTile(FontAwesomeIcons.image, order.referencePhoto),
         ],
         const SizedBox(height: 20),
-        Row(children: [Expanded(child: _section('Status timeline')), TextButton.icon(onPressed: _changeStatus, icon: const Icon(FontAwesomeIcons.plus, size: 11), label: const Text('Add update'))]),
+        Row(children: [Expanded(child: _section('Status timeline')), TextButton.icon(onPressed: _changeStatus, icon: const FaIcon(FontAwesomeIcons.plus, size: 11), label: const Text('Add update'))]),
         ...order.timeline.map((entry) => _timelineEntry(entry)),
         const SizedBox(height: 18),
-        SizedBox(height: 52, child: OutlinedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => OrderReceiptPreviewScreen(order: order))), icon: const Icon(FontAwesomeIcons.receipt, size: 14), label: const Text('Preview receipt'))),
+        SizedBox(height: 52, child: OutlinedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => OrderReceiptPreviewScreen(order: order))), icon: const FaIcon(FontAwesomeIcons.receipt, size: 14), label: const Text('Preview receipt'))),
       ]),
     );
   }
@@ -174,7 +174,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     Expanded(child: Text(label, style: TextStyle(fontSize: 11, color: AppColors.muted, fontWeight: strong ? FontWeight.w900 : FontWeight.w600))),
     Text('₹${value.toStringAsFixed(0)}', style: TextStyle(fontSize: 12, fontWeight: strong ? FontWeight.w900 : FontWeight.w700)),
   ]));
-  Widget _infoTile(IconData icon, String value) => Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(15), border: Border.all(color: AppColors.border)), child: Row(children: [Icon(icon, size: 14, color: AppColors.brown), const SizedBox(width: 10), Expanded(child: Text(value, style: const TextStyle(fontSize: 11, height: 1.4)))]));
+  Widget _infoTile(FaIconData icon, String value) => Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(15), border: Border.all(color: AppColors.border)), child: Row(children: [FaIcon(icon, size: 14, color: AppColors.brown), const SizedBox(width: 10), Expanded(child: Text(value, style: const TextStyle(fontSize: 11, height: 1.4)))]));
   Widget _timelineEntry(OrderStatusEntry entry) => Padding(padding: const EdgeInsets.only(bottom: 14), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Container(width: 10, height: 10, margin: const EdgeInsets.only(top: 4), decoration: const BoxDecoration(color: AppColors.brown, shape: BoxShape.circle)),
     const SizedBox(width: 12),

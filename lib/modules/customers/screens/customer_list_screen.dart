@@ -43,7 +43,7 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
       onPressed: _add,
       backgroundColor: AppColors.brown,
       foregroundColor: Colors.white,
-      icon: const Icon(FontAwesomeIcons.userPlus, size: 15),
+      icon: const FaIcon(FontAwesomeIcons.userPlus, size: 15),
       label: const Text('Add customer', style: TextStyle(fontWeight: FontWeight.w700)),
     ),
     body: Column(children: [
@@ -54,8 +54,8 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: 'Search name, phone or customer ID',
-            prefixIcon: const Icon(FontAwesomeIcons.magnifyingGlass, size: 15, color: AppColors.muted),
-            suffixIcon: _search.text.isEmpty ? null : IconButton(icon: const Icon(FontAwesomeIcons.xmark, size: 14), onPressed: () { _search.clear(); setState(() {}); }),
+            prefixIcon: const FaIcon(FontAwesomeIcons.magnifyingGlass, size: 15, color: AppColors.muted),
+            suffixIcon: _search.text.isEmpty ? null : IconButton(icon: const FaIcon(FontAwesomeIcons.xmark, size: 14), onPressed: () { _search.clear(); setState(() {}); }),
           ),
         ),
       ),
@@ -104,7 +104,7 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
                         const SizedBox(height: 6),
                         Text('${customer.id}  •  ${customer.measurements.length} measurement profiles', style: const TextStyle(fontSize: 9, color: AppColors.muted)),
                       ])),
-                      const Icon(FontAwesomeIcons.chevronRight, size: 12, color: AppColors.taupe),
+                      const FaIcon(FontAwesomeIcons.chevronRight, size: 12, color: AppColors.taupe),
                     ]),
                   ),
                 ),
@@ -123,7 +123,7 @@ class _EmptyCustomers extends StatelessWidget {
   Widget build(BuildContext context) => Center(child: Padding(
     padding: const EdgeInsets.all(32),
     child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Container(width: 76, height: 76, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .45), shape: BoxShape.circle), child: const Icon(FontAwesomeIcons.users, size: 28, color: AppColors.brown)),
+      Container(width: 76, height: 76, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .45), shape: BoxShape.circle), child: const FaIcon(FontAwesomeIcons.users, size: 28, color: AppColors.brown)),
       const SizedBox(height: 17),
       Text(hasSearch ? 'No matching customers' : 'No customers yet', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
       const SizedBox(height: 7),
