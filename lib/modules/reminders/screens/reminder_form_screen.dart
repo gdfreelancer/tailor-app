@@ -41,9 +41,9 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
       SizedBox(height: 52, child: ElevatedButton(onPressed: _save, child: const Text('Save reminder'))),
     ])),
   );
-  Widget _choice(IconData icon, String title, String value, VoidCallback onTap) => ListTile(
+  Widget _choice(FaIconData icon, String title, String value, VoidCallback onTap) => ListTile(
     onTap: onTap, tileColor: AppColors.surface, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15), side: const BorderSide(color: AppColors.border)),
-    leading: Icon(icon, color: AppColors.brown, size: 16), title: Text(title, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
-    subtitle: Text(value, style: const TextStyle(fontWeight: FontWeight.w800)), trailing: const Icon(FontAwesomeIcons.chevronRight, size: 12),
+    leading: FaIcon(icon, color: AppColors.brown, size: 16), title: Text(title, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+    subtitle: Text(value, style: const TextStyle(fontWeight: FontWeight.w800)), trailing: const FaIcon(FontAwesomeIcons.chevronRight, size: 12),
   );
 }

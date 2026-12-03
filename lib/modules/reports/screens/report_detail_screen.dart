@@ -14,7 +14,7 @@ class ReportDetailScreen extends StatelessWidget {
     final data = ReportService.instance.build(kind, filter);
     return Scaffold(
       appBar: AppBar(title: Text(data.title), actions: [
-        IconButton(tooltip: 'Export CSV', onPressed: () => DocumentExportService.exportCsv(data), icon: const Icon(FontAwesomeIcons.fileCsv, size: 18)),
+        IconButton(tooltip: 'Export CSV', onPressed: () => DocumentExportService.exportCsv(data), icon: const FaIcon(FontAwesomeIcons.fileCsv, size: 18)),
       ]),
       body: ListView(padding: const EdgeInsets.all(18), children: [
         Container(padding: const EdgeInsets.all(19), decoration: BoxDecoration(color: AppColors.deepBrown, borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -33,11 +33,11 @@ class ReportDetailScreen extends StatelessWidget {
           const SizedBox(width: 10), Text(row.value, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: AppColors.brown)),
         ]))),
         const SizedBox(height: 12),
-        OutlinedButton.icon(onPressed: () => DocumentExportService.exportCsv(data), icon: const Icon(FontAwesomeIcons.fileCsv, size: 15), label: const Text('Share CSV report')),
+        OutlinedButton.icon(onPressed: () => DocumentExportService.exportCsv(data), icon: const FaIcon(FontAwesomeIcons.fileCsv, size: 15), label: const Text('Share CSV report')),
         const SizedBox(height: 8),
-        OutlinedButton.icon(onPressed: () => DocumentExportService.sharePdf(title: data.title, rows: [if (data.columns.isNotEmpty) data.columns, ...data.csvRows]), icon: const Icon(FontAwesomeIcons.filePdf, size: 15), label: const Text('Export / Share PDF')),
+        OutlinedButton.icon(onPressed: () => DocumentExportService.sharePdf(title: data.title, rows: [if (data.columns.isNotEmpty) data.columns, ...data.csvRows]), icon: const FaIcon(FontAwesomeIcons.filePdf, size: 15), label: const Text('Export / Share PDF')),
         const SizedBox(height: 8),
-        OutlinedButton.icon(onPressed: () => DocumentExportService.printPdf(title: data.title, rows: [if (data.columns.isNotEmpty) data.columns, ...data.csvRows]), icon: const Icon(FontAwesomeIcons.print, size: 15), label: const Text('Print report')),
+        OutlinedButton.icon(onPressed: () => DocumentExportService.printPdf(title: data.title, rows: [if (data.columns.isNotEmpty) data.columns, ...data.csvRows]), icon: const FaIcon(FontAwesomeIcons.print, size: 15), label: const Text('Print report')),
       ]),
     );
   }

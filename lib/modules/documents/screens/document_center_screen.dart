@@ -33,7 +33,7 @@ class _DocumentCenterScreenState extends State<DocumentCenterScreen> {
         (TailorDocumentType.paymentReceipt, 'Payment receipt', 'Payment transaction details', FontAwesomeIcons.receipt),
         (TailorDocumentType.measurementSheet, 'Measurement sheet', 'Customer garment measurements', FontAwesomeIcons.rulerCombined),
         (TailorDocumentType.workSheet, 'Order work sheet', 'Garment specifications and stitching notes', FontAwesomeIcons.scissors),
-      ].map((item) => RadioListTile<TailorDocumentType>(value: item.$1, groupValue: _type, onChanged: (v) => setState(() => _type = v!), title: Text(item.$2, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)), subtitle: Text(item.$3, style: const TextStyle(fontSize: 10)), secondary: Icon(item.$4, size: 17, color: AppColors.brown), activeColor: AppColors.brown, contentPadding: EdgeInsets.zero)),
+      ].map((item) => RadioListTile<TailorDocumentType>(value: item.$1, groupValue: _type, onChanged: (v) => setState(() => _type = v!), title: Text(item.$2, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)), subtitle: Text(item.$3, style: const TextStyle(fontSize: 10)), secondary: FaIcon(item.$4, size: 17, color: AppColors.brown), activeColor: AppColors.brown, contentPadding: EdgeInsets.zero)),
       const SizedBox(height: 10),
       DropdownButtonFormField<TailorOrder>(value: _order, isExpanded: true, decoration: const InputDecoration(labelText: 'Select order', border: OutlineInputBorder()), items: orders.map((o) => DropdownMenuItem(value: o, child: Text('${o.id} • ${OrderStore.instance.customerName(o.customerId)}', overflow: TextOverflow.ellipsis))).toList(), onChanged: (v) => setState(() { _order = v; _measurement = null; })),
       if (_type == TailorDocumentType.measurementSheet) ...[
@@ -41,7 +41,7 @@ class _DocumentCenterScreenState extends State<DocumentCenterScreen> {
         DropdownButtonFormField<MeasurementProfile>(value: _measurement, isExpanded: true, decoration: const InputDecoration(labelText: 'Measurement profile', border: OutlineInputBorder()), items: measurements.map((m) => DropdownMenuItem(value: m, child: Text('${m.garment} • ${m.createdAt.day}/${m.createdAt.month}/${m.createdAt.year}'))).toList(), onChanged: (v) => setState(() => _measurement = v)),
       ],
       const SizedBox(height: 20),
-      FilledButton.icon(onPressed: _canPreview ? _preview : null, icon: const Icon(FontAwesomeIcons.eye, size: 15), label: const Text('Preview document')),
+      FilledButton.icon(onPressed: _canPreview ? _preview : null, icon: const FaIcon(FontAwesomeIcons.eye, size: 15), label: const Text('Preview document')),
       const SizedBox(height: 8),
       Text('Documents are generated on this device. No cloud upload or business-data storage is used.', style: TextStyle(color: AppColors.muted, fontSize: 10)),
     ]));
