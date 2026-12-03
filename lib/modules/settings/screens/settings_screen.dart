@@ -6,10 +6,17 @@ import '../../setup/screens/language_selection_screen.dart';
 import '../../setup/screens/currency_selection_screen.dart';
 import '../../setup/screens/measurement_unit_screen.dart';
 import '../../setup/screens/business_preferences_screen.dart';
+import 'shop_profile_screen.dart';
+import '../../reminders/screens/reminders_screen.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
-
+  @override State<SettingsScreen> createState() => _SettingsScreenState();
+}
+class _SettingsScreenState extends State<SettingsScreen> {
+  String _shopName = 'Tailor Wala';
+  @override void initState() { super.initState(); _loadShopName(); }
+  Future<void> _loadShopName() async { final value = await PreferencesService().read<String>('shopName'); if (mounted) setState(() => _shopName = value ?? _shopName); }
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Settings', style: TextStyle(fontWeight: FontWeight.w900))),
@@ -26,12 +33,17 @@ class SettingsScreen extends StatelessWidget {
               ]),
             ),
             const SizedBox(height: 22),
+            const Text('SHOP PROFILE', style: TextStyle(fontSize: 10, letterSpacing: 1.5, color: AppColors.muted, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 10),
+            _SettingTile(icon: FontAwesomeIcons.store, title: 'Shop profile', subtitle: 'Update shop name, owner and contact details', onTap: () => _open(context, const ShopProfileScreen())),
+            _SettingTile(icon: FontAwesomeIcons.bell, title: 'Reminders', subtitle: 'Delivery, payment and personal reminders', onTap: () => _open(context, const RemindersScreen())),
+            const SizedBox(height: 22),
             const Text('PREFERENCES', style: TextStyle(fontSize: 10, letterSpacing: 1.5, color: AppColors.muted, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             _SettingTile(icon: FontAwesomeIcons.language, title: 'Language', subtitle: 'English, Hindi or Gujarati', onTap: () => _open(context, const LanguageSelectionScreen())),
             _SettingTile(icon: FontAwesomeIcons.coins, title: 'Currency', subtitle: 'Choose the shop currency', onTap: () => _open(context, const CurrencySelectionScreen())),
             _SettingTile(icon: FontAwesomeIcons.ruler, title: 'Measurement units', subtitle: 'Inches or centimeters', onTap: () => _open(context, const MeasurementUnitScreen())),
-            _SettingTile(icon: FontAwesomeIcons.sliders, title: 'Business preferences', subtitle: 'Order prefix, reminders and working days', onTap: () => _open(context, const BusinessPreferencesScreen())),
+            _SettingTile(icon: FontAwesomeIcons.sliders, title: 'Business preferences', subtitle: 'Order prefix, reminders and working days', onTap: () => _open(context, const BusinessPreferencesScreen(isEditing: true))),
             const SizedBox(height: 22),
             const Text('APP INFORMATION', style: TextStyle(fontSize: 10, letterSpacing: 1.5, color: AppColors.muted, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),

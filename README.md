@@ -22,3 +22,13 @@ Business records are intentionally in-memory only during the UI/functionality de
 - Daily attendance marking (Present, Absent, Half day, Leave) with attendance history.
 - Inventory and staff access from the shop finance hub and dashboard.
 - All inventory, staff and attendance records remain in temporary in-memory state; no database or backend is used.
+
+
+## Phase 8 — Reminders, Settings and Final Polish
+- Reminder center with upcoming and overdue delivery alerts, pending payment reminders and personal task reminders.
+- Toggle delivery and payment reminder visibility in secure preferences.
+- Personal reminder create, complete/reopen and delete actions.
+- Shop profile editing and saved business preference editing.
+- Dashboard and More hub shortcuts for reminders.
+- Business preferences and shop profile use flutter_secure_storage; personal reminder records and all business records remain in-memory only.
+- Reminder center is an in-app overview; it does not schedule operating-system notifications or background alerts.

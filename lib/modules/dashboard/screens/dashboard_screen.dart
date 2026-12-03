@@ -17,6 +17,7 @@ import '../../staff/services/staff_store.dart';
 import '../../inventory/screens/inventory_dashboard_screen.dart';
 import '../../staff/screens/staff_dashboard_screen.dart';
 import '../../reports/screens/reports_dashboard_screen.dart';
+import '../../reminders/screens/reminders_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -113,6 +114,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     _QuickAction(icon: FontAwesomeIcons.boxesStacked, title: 'Inventory', onTap: _openInventory),
                     _QuickAction(icon: FontAwesomeIcons.userGroup, title: 'Staff', onTap: _openStaff),
                     _QuickAction(icon: FontAwesomeIcons.chartPie, title: 'Reports', onTap: _openReports),
+                    _QuickAction(icon: FontAwesomeIcons.bell, title: 'Reminders', onTap: _openReminders),
                   ]),
                   const SizedBox(height: 24),
                   Container(
@@ -152,6 +154,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _openInventory() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const InventoryDashboardScreen())); if (mounted) setState(() {}); }
   void _openStaff() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const StaffDashboardScreen())); if (mounted) setState(() {}); }
+
+  void _openReminders() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const RemindersScreen())); if (mounted) setState(() {}); }
 
   void _openReports() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsDashboardScreen())); if (mounted) setState(() {}); }
 

@@ -5,7 +5,8 @@ import '../../../core/widgets/app_button.dart';
 import '../widgets/setup_scaffold.dart';
 
 class BusinessPreferencesScreen extends StatefulWidget {
-  const BusinessPreferencesScreen({super.key});
+  const BusinessPreferencesScreen({super.key, this.isEditing = false});
+  final bool isEditing;
   @override
   State<BusinessPreferencesScreen> createState() => _BusinessPreferencesScreenState();
 }
@@ -16,6 +17,8 @@ class _BusinessPreferencesScreenState extends State<BusinessPreferencesScreen> {
   bool _deliveryReminder = true;
   bool _paymentReminder = true;
   final Set<String> _days = {'Mon','Tue','Wed','Thu','Fri','Sat'};
+  @override void initState() { super.initState(); _loadSaved(); }
+  Future<void> _loadSaved() async { final values = await PreferencesService().readAll(); if (!mounted) return; _prefix.text = values['orderPrefix'] ?? 'ORD'; _advance.text = (values['defaultAdvancePercent'] ?? 30).toString(); _deliveryReminder = values['deliveryReminder'] ?? true; _paymentReminder = values['paymentReminder'] ?? true; _days..clear()..addAll(List<String>.from(values['workingDays'] ?? ['Mon','Tue','Wed','Thu','Fri','Sat'])); setState(() {}); }
 
   @override
   void dispose() { _prefix.dispose(); _advance.dispose(); super.dispose(); }
@@ -35,17 +38,17 @@ class _BusinessPreferencesScreenState extends State<BusinessPreferencesScreen> {
       'paymentReminder': _paymentReminder,
       'workingDays': _days.toList(),
     });
-    await prefs.completeSetup();
+    if (!widget.isEditing) await prefs.completeSetup();
     if (!mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    if (widget.isEditing) { Navigator.pop(context); } else { Navigator.of(context).popUntil((route) => route.isFirst); }
   }
 
   @override
   Widget build(BuildContext context) => SetupScaffold(
         step: 5,
         title: 'Business preferences',
-        subtitle: 'Set simple defaults. You can change them later in Settings.',
-        bottom: AppButton(label: 'Finish setup', onPressed: _finish),
+        subtitle: 'Set defaults for order numbers, advances, reminders and working days.',
+        bottom: AppButton(label: widget.isEditing ? 'Save preferences' : 'Finish setup', onPressed: _finish),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Order number prefix', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
           const SizedBox(height: 8),
