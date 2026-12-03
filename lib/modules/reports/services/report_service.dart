@@ -47,7 +47,6 @@ class ReportService {
     String title = '';
     String summary = '';
     switch (kind) {
-        break;
       case ReportKind.sales:
         title = 'Sales report'; columns = ['Order ID','Customer','Created','Status','Order total'];
         final total = orders.fold<double>(0, (s, o) => s + o.total);
