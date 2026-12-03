@@ -9,6 +9,9 @@ import '../../orders/services/order_store.dart';
 import '../../orders/screens/order_list_screen.dart';
 import '../../orders/screens/order_form_screen.dart';
 import '../../calendar/screens/calendar_screen.dart';
+import '../../payments/services/payment_store.dart';
+import '../../expenses/services/expense_store.dart';
+import '../../payments/screens/payment_hub_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -85,8 +88,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       _OverviewCard(icon: FontAwesomeIcons.clipboardList, label: 'Total orders', value: OrderStore.instance.orders.length.toString(), tone: AppColors.brown),
                       _OverviewCard(icon: FontAwesomeIcons.userGroup, label: 'Customers', value: CustomerStore.instance.customers.length.toString(), tone: AppColors.olive),
-                      _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '₹${OrderStore.instance.orders.fold<double>(0, (sum, order) => sum + order.advance).toStringAsFixed(0)}', tone: AppColors.mutedBrown),
-                      _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '₹${OrderStore.instance.orders.fold<double>(0, (sum, order) => sum + order.balance).toStringAsFixed(0)}', tone: AppColors.deepBrown),
+                      _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '₹${PaymentStore.instance.totalCollected.toStringAsFixed(0)}', tone: AppColors.mutedBrown),
+                      _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '₹${PaymentStore.instance.outstanding.toStringAsFixed(0)}', tone: AppColors.deepBrown),
+                      _OverviewCard(icon: FontAwesomeIcons.receipt, label: 'Expenses', value: '₹${ExpenseStore.instance.total.toStringAsFixed(0)}', tone: AppColors.danger),
                     ],
                   ),
                   const SizedBox(height: 25),
@@ -97,6 +101,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
                     const _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
                     _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
+                    _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
+                    _QuickAction(icon: FontAwesomeIcons.receipt, title: 'Expenses', onTap: _openFinances),
                   ]),
                   const SizedBox(height: 24),
                   Container(
@@ -134,6 +140,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (mounted) setState(() {});
   }
 
+  void _openFinances() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const PaymentHubScreen()));
+    if (mounted) setState(() {});
+  }
+
   void _openCustomers() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerListScreen()));
     if (mounted) setState(() {});
@@ -168,7 +179,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               } else if (index == 3) {
                 _openCalendar();
               } else if (index == 4) {
-                widget.onOpenSettings();
+                _openFinances();
               } else if (index != 0) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('${items[index].$2} will be available in an upcoming phase.')),

@@ -9,6 +9,8 @@ import '../services/customer_store.dart';
 import 'customer_form_screen.dart';
 import '../../orders/services/order_store.dart';
 import '../../orders/screens/order_details_screen.dart';
+import '../../payments/services/payment_store.dart';
+import '../../payments/screens/customer_ledger_screen.dart';
 
 class CustomerDetailsScreen extends StatefulWidget {
   const CustomerDetailsScreen({super.key, required this.customerId});
@@ -46,7 +48,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Delete customer?', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
           const SizedBox(height: 9),
-          const Text('This removes the customer and their in-memory measurement profiles from this session. This action cannot be undone.', style: TextStyle(color: AppColors.muted, fontSize: 12, height: 1.5)),
+          const Text('This removes the customer and their in-memory measurement profiles. Customers with order or payment history cannot be deleted, so financial records remain linked.', style: TextStyle(color: AppColors.muted, fontSize: 12, height: 1.5)),
           const SizedBox(height: 20),
           Row(children: [
             Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel'))),
@@ -57,6 +59,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
       ),
     );
     if (confirm == true && mounted) {
+      if (OrderStore.instance.forCustomer(customer.id).isNotEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('This customer has order or payment history. Keep the customer record to preserve the ledger.')));
+        return;
+      }
       CustomerStore.instance.deleteCustomer(customer);
       Navigator.pop(context, true);
     }
@@ -134,15 +140,17 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
             )),
           )),
         const SizedBox(height: 18),
-        const Text('Payment history', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-        const SizedBox(height: 9),
+        Row(children: [
+          const Expanded(child: Text('Payment history & ledger', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900))),
+          TextButton(onPressed: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerLedgerScreen(customerId: customer.id))); if (mounted) setState(() {}); }, child: const Text('Open ledger')),
+        ]),
+        const SizedBox(height: 8),
+        ...OrderStore.instance.forCustomer(customer.id).map((order) => Padding(
+          padding: const EdgeInsets.only(bottom: 7),
+          child: _historyPlaceholder(FontAwesomeIcons.wallet, 'Order ${order.id}', 'Advance ₹${order.advance.toStringAsFixed(0)}  •  Extra received ₹${order.additionalPaid.toStringAsFixed(0)}  •  Due ₹${PaymentStore.instance.balanceFor(order).toStringAsFixed(0)}'),
+        )),
         if (OrderStore.instance.forCustomer(customer.id).isEmpty)
-          _historyPlaceholder(FontAwesomeIcons.wallet, 'No payments yet', 'Advance and balance details will appear here when an order is created.')
-        else
-          ...OrderStore.instance.forCustomer(customer.id).map((order) => Padding(
-            padding: const EdgeInsets.only(bottom: 7),
-            child: _historyPlaceholder(FontAwesomeIcons.wallet, 'Order ${order.id}', 'Advance received ₹${order.advance.toStringAsFixed(0)}  •  Balance ₹${order.balance.toStringAsFixed(0)}'),
-          )),
+          _historyPlaceholder(FontAwesomeIcons.wallet, 'No payments yet', 'Payments and outstanding balances will appear here.'),
         if (customer.measurements.isEmpty) const Padding(padding: EdgeInsets.only(top: 25), child: Text('No measurement profiles added yet.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted, fontSize: 12))),
       ]),
     );

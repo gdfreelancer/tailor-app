@@ -6,6 +6,8 @@ import '../models/tailor_order.dart';
 import '../services/order_store.dart';
 import 'order_form_screen.dart';
 import 'order_receipt_preview_screen.dart';
+import '../../payments/services/payment_store.dart';
+import '../../payments/screens/payment_form_screen.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen({super.key, required this.orderId});
@@ -21,6 +23,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     final order = _order;
     if (order == null) return;
     await Navigator.push(context, MaterialPageRoute(builder: (_) => OrderFormScreen(order: order)));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openPayment({bool refund = false}) async {
+    final order = _order;
+    if (order == null) return;
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentFormScreen(order: order, refund: refund)));
     if (mounted) setState(() {});
   }
 
@@ -69,6 +78,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       ])),
     );
     if (confirm == true && mounted) {
+      if (PaymentStore.instance.forOrder(order.id).isNotEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('This order has financial transactions. Keep it to preserve the payment and refund history.')));
+        return;
+      }
       OrderStore.instance.delete(order);
       Navigator.pop(context, true);
     }
@@ -94,7 +107,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           const SizedBox(height: 16),
           Row(children: [
             Expanded(child: _heroValue('Order total', '₹${order.total.toStringAsFixed(0)}')),
-            Expanded(child: _heroValue('Balance due', '₹${order.balance.toStringAsFixed(0)}')),
+            Expanded(child: _heroValue('Balance due', '₹${PaymentStore.instance.balanceFor(order).toStringAsFixed(0)}')),
           ]),
         ])),
         const SizedBox(height: 16),
@@ -121,7 +134,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         _summaryRow('Discount', order.discount),
         _summaryRow('Order total', order.total, strong: true),
         _summaryRow('Advance received', order.advance),
-        _summaryRow('Balance due', order.balance, strong: true),
+        _summaryRow('Additional collections', order.additionalPaid),
+        _summaryRow('Refunds', order.refunded),
+        _summaryRow('Balance due', PaymentStore.instance.balanceFor(order), strong: true),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(child: ElevatedButton.icon(onPressed: PaymentStore.instance.balanceFor(order) > 0 ? () => _openPayment() : null, icon: const Icon(FontAwesomeIcons.wallet, size: 13), label: const Text('Collect payment'))),
+          const SizedBox(width: 9),
+          Expanded(child: OutlinedButton.icon(onPressed: order.advance + order.additionalPaid > order.refunded ? () => _openPayment(refund: true) : null, icon: const Icon(FontAwesomeIcons.arrowRotateLeft, size: 13), label: const Text('Refund'))),
+        ]),
         const SizedBox(height: 18),
         _section('Delivery date'),
         _infoTile(FontAwesomeIcons.calendarDays, _date(order.deliveryDate)),
