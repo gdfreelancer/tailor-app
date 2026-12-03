@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/section_heading.dart';
 import '../../customers/screens/customer_list_screen.dart';
 import '../../customers/services/customer_store.dart';
+import '../../measurements/screens/measurement_customer_picker_screen.dart';
 import '../../orders/services/order_store.dart';
 import '../../orders/screens/order_list_screen.dart';
 import '../../orders/screens/order_form_screen.dart';
@@ -107,7 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   const SizedBox(height: 13),
                   Wrap(spacing: 10, runSpacing: 10, children: [
                     _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Customers', onTap: _openCustomers),
-                    const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
+                    const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements', onTap: _openMeasurements),
                     _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
                     _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
                     _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
@@ -134,6 +135,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       );
+  void _openMeasurements() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const MeasurementCustomerPickerScreen()));
+    if (mounted) setState(() {});
+  }
+
   void _openOrders() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderListScreen()));
     if (mounted) setState(() {});
@@ -161,7 +167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _openReports() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsDashboardScreen())); if (mounted) setState(() {}); }
 
   void _openFinances() async {
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => const PaymentHubScreen()));
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentHubScreen(onOpenSettings: widget.onOpenSettings)));
     if (mounted) setState(() {});
   }
 

@@ -42,6 +42,10 @@ class _TailorAppState extends State<TailorApp> {
 
   void _finishSetup() {
     setState(() => _setupComplete = true);
+    _navigatorKey.currentState?.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => DashboardScreen(onOpenSettings: _openSettings)),
+      (route) => false,
+    );
   }
 
   @override
@@ -75,7 +79,12 @@ class _TailorAppState extends State<TailorApp> {
     await _preferences.resetSetup();
     if (!mounted) return;
     setState(() => _setupComplete = false);
-    _navigatorKey.currentState?.popUntil((route) => route.isFirst);
+    _navigatorKey.currentState?.pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) => OnboardingScreen(onContinue: () => _push(const ShopSetupScreen())),
+      ),
+      (route) => false,
+    );
   }
 
   void _push(Widget screen) {

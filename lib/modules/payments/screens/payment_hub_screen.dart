@@ -11,7 +11,8 @@ import '../../reports/screens/reports_dashboard_screen.dart';
 import '../../reminders/screens/reminders_screen.dart';
 
 class PaymentHubScreen extends StatelessWidget {
-  const PaymentHubScreen({super.key});
+  const PaymentHubScreen({super.key, this.onOpenSettings});
+  final VoidCallback? onOpenSettings;
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Shop finances')),
@@ -23,10 +24,10 @@ class PaymentHubScreen extends StatelessWidget {
       _tile(context, 'Transaction history', 'View every payment and refund', FontAwesomeIcons.clockRotateLeft, const PaymentHistoryScreen()),
       _tile(context, 'Reports & documents', 'Business analytics, invoices and exports', FontAwesomeIcons.chartPie, const ReportsDashboardScreen()),
       _tile(context, 'Reminders', 'Delivery, payment and personal reminders', FontAwesomeIcons.bell, const RemindersScreen()),
-      _tile(context, 'Settings', 'Shop preferences and app settings', FontAwesomeIcons.gear, const SettingsScreen()),
+      _tile(context, 'Settings', 'Shop preferences and app settings', FontAwesomeIcons.gear, const SettingsScreen(), onTap: onOpenSettings),
     ]),
   );
-  Widget _tile(BuildContext context, String title, String subtitle, FaIconData icon, Widget page) => Padding(
+  Widget _tile(BuildContext context, String title, String subtitle, FaIconData icon, Widget page, {VoidCallback? onTap}) => Padding(
     padding: const EdgeInsets.only(bottom: 11),
     child: ListTile(
       contentPadding: const EdgeInsets.all(13),
@@ -36,7 +37,7 @@ class PaymentHubScreen extends StatelessWidget {
       title: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900)),
       subtitle: Text(subtitle, style: const TextStyle(fontSize: 10)),
       trailing: const FaIcon(FontAwesomeIcons.chevronRight, size: 12),
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
+      onTap: onTap ?? () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
     ),
   );
 }
