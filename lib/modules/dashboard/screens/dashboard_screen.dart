@@ -22,7 +22,7 @@ import '../../reminders/screens/reminders_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
-  final VoidCallback onOpenSettings;
+  final Future<void> Function() onOpenSettings;
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
@@ -58,7 +58,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Text(_shopName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
                     ])),
                     InkWell(
-                      onTap: widget.onOpenSettings,
+                      onTap: _openSettingsAndRefresh,
                       borderRadius: BorderRadius.circular(16),
                       child: Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)), child: const FaIcon(FontAwesomeIcons.gear, size: 18, color: AppColors.deepBrown)),
                     ),
@@ -134,6 +134,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       );
+  Future<void> _openSettingsAndRefresh() async {
+    await widget.onOpenSettings();
+    if (mounted) await _loadShop();
+  }
+
   void _openMeasurements() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const MeasurementCustomerPickerScreen()));
     if (mounted) setState(() {});
@@ -166,7 +171,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _openReports() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsDashboardScreen())); if (mounted) setState(() {}); }
 
   void _openFinances() async {
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentHubScreen(onOpenSettings: widget.onOpenSettings)));
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentHubScreen(onOpenSettings: _openSettingsAndRefresh)));
     if (mounted) setState(() {});
   }
 

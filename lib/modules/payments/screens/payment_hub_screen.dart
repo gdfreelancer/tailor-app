@@ -12,7 +12,7 @@ import '../../reminders/screens/reminders_screen.dart';
 
 class PaymentHubScreen extends StatelessWidget {
   const PaymentHubScreen({super.key, this.onOpenSettings});
-  final VoidCallback? onOpenSettings;
+  final Future<void> Function()? onOpenSettings;
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Shop finances')),
@@ -24,7 +24,7 @@ class PaymentHubScreen extends StatelessWidget {
       _tile(context, 'Transaction history', 'View every payment and refund', FontAwesomeIcons.clockRotateLeft, const PaymentHistoryScreen()),
       _tile(context, 'Reports & documents', 'Business analytics, invoices and exports', FontAwesomeIcons.chartPie, const ReportsDashboardScreen()),
       _tile(context, 'Reminders', 'Delivery, payment and personal reminders', FontAwesomeIcons.bell, const RemindersScreen()),
-      _tile(context, 'Settings', 'Shop preferences and app settings', FontAwesomeIcons.gear, const SettingsScreen(), onTap: onOpenSettings),
+      _tile(context, 'Settings', 'Shop preferences and app settings', FontAwesomeIcons.gear, const SettingsScreen(), onTap: onOpenSettings == null ? null : () => onOpenSettings!()),
     ]),
   );
   Widget _tile(BuildContext context, String title, String subtitle, FaIconData icon, Widget page, {VoidCallback? onTap}) => Padding(

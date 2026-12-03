@@ -67,11 +67,11 @@ class _TailorAppState extends State<TailorApp> {
     );
   }
 
-  void _openSettings() {
+  Future<void> _openSettings() async {
     final navigator = _navigatorKey.currentState;
     if (navigator == null) return;
-    navigator.push(
-      MaterialPageRoute(builder: (_) => SettingsScreen(onResetSetup: _resetSetup)),
+    await navigator.push<void>(
+      MaterialPageRoute<void>(builder: (_) => SettingsScreen(onResetSetup: _resetSetup)),
     );
   }
 
