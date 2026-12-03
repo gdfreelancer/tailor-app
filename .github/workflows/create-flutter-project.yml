@@ -21,7 +21,7 @@ jobs:
           channel: stable
 
       - name: Create Flutter project in repository root
-        run: flutter create .
+        run: flutter create . --project-name tailor_app
 
       - name: Commit Flutter project to repository
         run: |
@@ -32,7 +32,7 @@ jobs:
             echo "No Flutter project changes to commit."
           else
             git commit -m "Create Flutter project in repository root"
-            git push
+            git push origin HEAD:main
           fi
 
       - name: Package Flutter project
