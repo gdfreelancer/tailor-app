@@ -13,6 +13,8 @@ import '../../calendar/screens/calendar_screen.dart';
 import '../../payments/services/payment_store.dart';
 import '../../expenses/services/expense_store.dart';
 import '../../payments/screens/payment_hub_screen.dart';
+import '../../payments/screens/payment_dashboard_screen.dart';
+import '../../expenses/screens/expense_dashboard_screen.dart';
 import '../../inventory/services/inventory_store.dart';
 import '../../staff/services/staff_store.dart';
 import '../../inventory/screens/inventory_dashboard_screen.dart';
@@ -110,8 +112,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements', onTap: _openMeasurements),
                     _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
                     _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
-                    _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
-                    _QuickAction(icon: FontAwesomeIcons.receipt, title: 'Expenses', onTap: _openFinances),
+                    _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openPayments),
+                    _QuickAction(icon: FontAwesomeIcons.receipt, title: 'Expenses', onTap: _openExpenses),
                     _QuickAction(icon: FontAwesomeIcons.boxesStacked, title: 'Inventory', onTap: _openInventory),
                     _QuickAction(icon: FontAwesomeIcons.userGroup, title: 'Staff', onTap: _openStaff),
                     _QuickAction(icon: FontAwesomeIcons.chartPie, title: 'Reports', onTap: _openReports),
@@ -169,6 +171,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _openReminders() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const RemindersScreen())); if (mounted) setState(() {}); }
 
   void _openReports() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsDashboardScreen())); if (mounted) setState(() {}); }
+
+  void _openPayments() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const PaymentDashboardScreen()));
+    if (mounted) setState(() {});
+  }
+
+  void _openExpenses() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const ExpenseDashboardScreen()));
+    if (mounted) setState(() {});
+  }
 
   void _openFinances() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentHubScreen(onOpenSettings: _openSettingsAndRefresh)));
