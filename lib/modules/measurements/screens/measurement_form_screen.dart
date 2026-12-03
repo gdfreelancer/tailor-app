@@ -86,12 +86,9 @@ class _MeasurementFormScreenState extends State<MeasurementFormScreen> {
     );
     final customer = CustomerStore.instance.find(widget.customerId);
     if (customer == null) return;
-    if (existing != null) {
-      final index = customer.measurements.indexWhere((item) => item.id == existing.id);
-      if (index >= 0) customer.measurements[index] = profile;
-    } else {
-      CustomerStore.instance.addMeasurement(profile);
-    }
+    // Editing creates a new dated snapshot so the previous measurement version
+    // remains available in the customer's measurement history.
+    CustomerStore.instance.addMeasurement(profile);
     Navigator.pop(context, true);
   }
 

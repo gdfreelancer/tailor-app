@@ -100,10 +100,32 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
           label: const Text('View measurement history'),
           style: OutlinedButton.styleFrom(foregroundColor: AppColors.brown, side: const BorderSide(color: AppColors.border), minimumSize: const Size.fromHeight(48)),
         ),
+        const SizedBox(height: 22),
+        const Text('Order history', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 9),
+        _historyPlaceholder(FontAwesomeIcons.scissors, 'No orders yet', 'Customer orders will appear here when order management is introduced.'),
+        const SizedBox(height: 18),
+        const Text('Payment history', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 9),
+        _historyPlaceholder(FontAwesomeIcons.wallet, 'No payments yet', 'Payments and outstanding balances will be linked to this customer in a later phase.'),
         if (customer.measurements.isEmpty) const Padding(padding: EdgeInsets.only(top: 25), child: Text('No measurement profiles added yet.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted, fontSize: 12))),
       ]),
     );
   }
+
+  Widget _historyPlaceholder(IconData icon, String title, String description) => Container(
+    padding: const EdgeInsets.all(15),
+    decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+    child: Row(children: [
+      Container(width: 38, height: 38, decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(12)), child: Icon(icon, size: 15, color: AppColors.muted)),
+      const SizedBox(width: 11),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 3),
+        Text(description, style: const TextStyle(fontSize: 10, color: AppColors.muted, height: 1.4)),
+      ])),
+    ]),
+  );
 
   Widget _info(IconData icon, String value) => Padding(padding: const EdgeInsets.only(top: 12), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Icon(icon, size: 13, color: AppColors.muted),
