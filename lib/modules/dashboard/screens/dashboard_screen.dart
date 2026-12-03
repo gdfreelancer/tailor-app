@@ -1,0 +1,143 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import '../../../core/services/preferences_service.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/section_heading.dart';
+
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({super.key, required this.onOpenSettings});
+  final VoidCallback onOpenSettings;
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  String _shopName = 'Your tailoring studio';
+  String _ownerName = 'Welcome back';
+
+  @override
+  void initState() { super.initState(); _loadShop(); }
+  Future<void> _loadShop() async {
+    final prefs = PreferencesService();
+    final shop = await prefs.read<String>('shopName');
+    final owner = await prefs.read<String>('ownerName');
+    if (!mounted) return;
+    setState(() { _shopName = shop ?? _shopName; _ownerName = owner ?? _ownerName; });
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 110),
+                sliver: SliverList(delegate: SliverChildListDelegate([
+                  Row(children: [
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(_ownerName, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                      const SizedBox(height: 3),
+                      Text(_shopName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                    ])),
+                    InkWell(
+                      onTap: widget.onOpenSettings,
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)), child: const Icon(FontAwesomeIcons.gear, size: 18, color: AppColors.deepBrown)),
+                    ),
+                  ]),
+                  const SizedBox(height: 24),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(colors: [AppColors.deepBrown, AppColors.brown], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const Text('YOUR WORKSPACE', style: TextStyle(color: Color(0xFFE8D8C7), fontSize: 10, letterSpacing: 1.6, fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 12),
+                      const Text('A better day starts\nwith a perfect stitch.', style: TextStyle(color: Colors.white, fontSize: 22, height: 1.25, fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 18),
+                      Row(children: [
+                        const Icon(FontAwesomeIcons.scissors, size: 17, color: Color(0xFFEAD6C2)),
+                        const SizedBox(width: 9),
+                        const Text('Your tailoring journey starts here', style: TextStyle(color: Color(0xFFF3E7DC), fontSize: 11)),
+                      ]),
+                    ]),
+                  ),
+                  const SizedBox(height: 25),
+                  const SectionHeading(title: 'Shop overview', subtitle: 'Your activity cards will appear here as you add records.'),
+                  const SizedBox(height: 13),
+                  GridView.count(
+                    crossAxisCount: 2,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    mainAxisSpacing: 11,
+                    crossAxisSpacing: 11,
+                    childAspectRatio: 1.55,
+                    children: const [
+                      _OverviewCard(icon: FontAwesomeIcons.clipboardList, label: 'Total orders', value: '—', tone: AppColors.brown),
+                      _OverviewCard(icon: FontAwesomeIcons.userGroup, label: 'Customers', value: '—', tone: AppColors.olive),
+                      _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '—', tone: AppColors.mutedBrown),
+                      _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '—', tone: AppColors.deepBrown),
+                    ],
+                  ),
+                  const SizedBox(height: 25),
+                  const SectionHeading(title: 'Quick actions', subtitle: 'These modules will become available in upcoming phases.'),
+                  const SizedBox(height: 13),
+                  const Wrap(spacing: 10, runSpacing: 10, children: [
+                    _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Add customer'),
+                    _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
+                    _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order'),
+                    _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar'),
+                  ]),
+                  const SizedBox(height: 24),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.border)),
+                    child: const Row(children: [
+                      Icon(FontAwesomeIcons.cloudArrowDown, color: AppColors.olive, size: 20),
+                      SizedBox(width: 12),
+                      Expanded(child: Text('Offline-first workspace', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
+                      Text('READY', style: TextStyle(color: AppColors.olive, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1)),
+                    ]),
+                  ),
+                ])),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+class _OverviewCard extends StatelessWidget {
+  const _OverviewCard({required this.icon, required this.label, required this.value, required this.tone});
+  final IconData icon; final String label; final String value; final Color tone;
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(19), border: Border.all(color: AppColors.border)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Icon(icon, color: tone, size: 17),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+            Text(label, style: const TextStyle(fontSize: 10, color: AppColors.muted)),
+          ]),
+        ]),
+      );
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({required this.icon, required this.title});
+  final IconData icon; final String title;
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 150,
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+        child: Row(children: [
+          Icon(icon, size: 15, color: AppColors.brown),
+          const SizedBox(width: 9),
+          Expanded(child: Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700))),
+        ]),
+      );
+}
