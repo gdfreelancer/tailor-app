@@ -100,7 +100,7 @@ class _MeasurementFormScreenState extends State<MeasurementFormScreen> {
       const SizedBox(height: 9),
       DropdownButtonFormField<String>(
         value: _garment,
-        decoration: const InputDecoration(prefixIcon: Icon(FontAwesomeIcons.shirt, size: 15)),
+        decoration: const InputDecoration(prefixIcon: FaIcon(FontAwesomeIcons.shirt, size: 15)),
         items: MeasurementTemplates.fields.keys.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
         onChanged: _changeGarment,
       ),
@@ -131,12 +131,12 @@ class _MeasurementFormScreenState extends State<MeasurementFormScreen> {
       Row(children: [
         Expanded(child: TextField(controller: _customName, decoration: const InputDecoration(labelText: 'Custom measurement field', hintText: 'e.g. Pocket depth'))),
         const SizedBox(width: 8),
-        IconButton.filled(onPressed: _addCustomField, style: IconButton.styleFrom(backgroundColor: AppColors.brown, foregroundColor: Colors.white), icon: const Icon(FontAwesomeIcons.plus, size: 13)),
+        IconButton.filled(onPressed: _addCustomField, style: IconButton.styleFrom(backgroundColor: AppColors.brown, foregroundColor: Colors.white), icon: const FaIcon(FontAwesomeIcons.plus, size: 13)),
       ]),
       const SizedBox(height: 15),
       TextFormField(controller: _notes, maxLines: 3, decoration: const InputDecoration(labelText: 'Fitting notes', hintText: 'Add any special instructions')),
       const SizedBox(height: 20),
-      AppButton(label: widget.profile == null ? 'Save measurements' : 'Update measurements', onPressed: _save, icon: const Icon(FontAwesomeIcons.check, size: 14, color: Colors.white)),
+      AppButton(label: widget.profile == null ? 'Save measurements' : 'Update measurements', onPressed: _save, icon: const FaIcon(FontAwesomeIcons.check, size: 14, color: Colors.white)),
     ])),
   );
 }

@@ -30,14 +30,14 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
           if (mounted) setState(() {});
         },
         backgroundColor: AppColors.brown, foregroundColor: Colors.white,
-        icon: const Icon(FontAwesomeIcons.plus, size: 14), label: const Text('Add profile'),
+        icon: const FaIcon(FontAwesomeIcons.plus, size: 14), label: const Text('Add profile'),
       ),
       body: Column(children: [
         Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 12), child: Row(children: [
           Expanded(child: Text(customer.name, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.muted, fontSize: 12))),
           if (customer.measurements.length >= 2) TextButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => MeasurementCompareScreen(first: customer.measurements[1], second: customer.measurements[0]))),
-            icon: const Icon(FontAwesomeIcons.codeCompare, size: 12),
+            icon: const FaIcon(FontAwesomeIcons.codeCompare, size: 12),
             label: const Text('Compare latest', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800)),
             style: TextButton.styleFrom(foregroundColor: AppColors.brown),
           ),
@@ -65,14 +65,14 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                     if (mounted) setState(() {});
                   },
                   child: Padding(padding: const EdgeInsets.all(16), child: Row(children: [
-                    Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .5), borderRadius: BorderRadius.circular(14)), child: const Icon(FontAwesomeIcons.rulerCombined, color: AppColors.brown, size: 17)),
+                    Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .5), borderRadius: BorderRadius.circular(14)), child: const FaIcon(FontAwesomeIcons.rulerCombined, color: AppColors.brown, size: 17)),
                     const SizedBox(width: 13),
                     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(profile.garment, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
                       const SizedBox(height: 4),
                       Text('${profile.values.length} values  •  ${profile.unit}  •  ${_date(profile.createdAt)}', style: const TextStyle(fontSize: 10, color: AppColors.muted)),
                     ])),
-                    const Icon(FontAwesomeIcons.chevronRight, size: 12, color: AppColors.taupe),
+                    const FaIcon(FontAwesomeIcons.chevronRight, size: 12, color: AppColors.taupe),
                   ])),
                 ),
               );

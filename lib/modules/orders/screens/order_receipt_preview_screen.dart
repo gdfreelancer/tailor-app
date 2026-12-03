@@ -13,7 +13,7 @@ class OrderReceiptPreviewScreen extends StatelessWidget {
     return Scaffold(appBar: AppBar(title: const Text('Receipt preview', style: TextStyle(fontWeight: FontWeight.w900))), body: ListView(padding: const EdgeInsets.all(20), children: [
       Container(padding: const EdgeInsets.all(22), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Center(child: Column(children: [
-          Icon(FontAwesomeIcons.scissors, size: 25, color: AppColors.brown),
+          FaIcon(FontAwesomeIcons.scissors, size: 25, color: AppColors.brown),
           SizedBox(height: 8), Text('TAILOR WALA', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 2)),
           Text('ORDER RECEIPT', style: TextStyle(fontSize: 9, color: AppColors.muted, letterSpacing: 1.5)),
         ])),

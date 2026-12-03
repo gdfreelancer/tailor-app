@@ -32,7 +32,7 @@ class _MeasurementDetailsScreenState extends State<MeasurementDetailsScreen> {
         IconButton(onPressed: () async {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => MeasurementFormScreen(customerId: customer.id, profile: profile)));
           if (mounted) setState(() {});
-        }, icon: const Icon(FontAwesomeIcons.penToSquare, size: 16, color: AppColors.brown)),
+        }, icon: const FaIcon(FontAwesomeIcons.penToSquare, size: 16, color: AppColors.brown)),
         IconButton(onPressed: () async {
           final confirm = await showModalBottomSheet<bool>(
             context: context,
@@ -56,7 +56,7 @@ class _MeasurementDetailsScreenState extends State<MeasurementDetailsScreen> {
             CustomerStore.instance.deleteMeasurement(customer, profile);
             Navigator.pop(context, true);
           }
-        }, icon: const Icon(FontAwesomeIcons.trashCan, size: 15, color: AppColors.danger)),
+        }, icon: const FaIcon(FontAwesomeIcons.trashCan, size: 15, color: AppColors.danger)),
       ]),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 30), children: [
         Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: AppColors.deepBrown, borderRadius: BorderRadius.circular(20)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
