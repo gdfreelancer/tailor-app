@@ -59,7 +59,7 @@ class ReportService {
         for (final p in payments) { rows.add(ReportRow(p.id, '${p.type == PaymentType.refund ? '-' : ''}${_money(p.amount)}', subtitle: '${p.method} • ${p.orderId}')); csv.add([p.id, p.orderId, p.customerId, p.date.toIso8601String(), p.type.name, p.method, p.amount.toStringAsFixed(2)]); }
       case ReportKind.pending:
         title = 'Pending balance report'; columns = ['Order ID','Customer','Delivery date','Balance'];
-        final pending = allOrders.where((o) => o.balance > 0 && o.status != 'Cancelled').toList();
+        final pending = orders.where((o) => o.balance > 0 && o.status != 'Cancelled').toList();
         final total = pending.fold<double>(0, (s, o) => s + o.balance);
         summary = _money(total);
         for (final o in pending) { rows.add(ReportRow(o.id, _money(o.balance), subtitle: '${OrderStore.instance.customerName(o.customerId)} • Due ${o.deliveryDate.day}/${o.deliveryDate.month}/${o.deliveryDate.year}')); csv.add([o.id, OrderStore.instance.customerName(o.customerId), o.deliveryDate.toIso8601String(), o.balance.toStringAsFixed(2)]); }
@@ -91,7 +91,7 @@ class ReportService {
         rows.add(ReportRow('Order value', _money(income)));
         rows.add(ReportRow('Recorded expenses', _money(cost)));
         rows.add(ReportRow('Net (order value − expenses)', _money(net)));
-        csv.add(['Metric', 'Amount']); csv.add(['Order value', income.toStringAsFixed(2)]); csv.add(['Recorded expenses', cost.toStringAsFixed(2)]); csv.add(['Net', net.toStringAsFixed(2)]);
+        csv.add(['Order value', income.toStringAsFixed(2)]); csv.add(['Recorded expenses', cost.toStringAsFixed(2)]); csv.add(['Net', net.toStringAsFixed(2)]);
       case ReportKind.inventory:
         title = 'Inventory report'; columns = ['Item','Category','Quantity','Unit','Unit cost','Stock value','Stock status'];
         final items = InventoryStore.instance.items;

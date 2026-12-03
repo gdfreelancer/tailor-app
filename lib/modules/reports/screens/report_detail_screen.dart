@@ -33,7 +33,7 @@ class ReportDetailScreen extends StatelessWidget {
           const SizedBox(width: 10), Text(row.value, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: AppColors.brown)),
         ]))),
         const SizedBox(height: 12),
-        OutlinedButton.icon(onPressed: () => DocumentExportService.exportCsv(data), icon: const Icon(FontAwesomeIcons.fileCsv, size: 15), label: const Text('Share CSV report')),
+        OutlinedButton.icon(onPressed: () => DocumentExportService.exportCsv(data), icon: const Icon(FontAwesomeIcons.fileCsv, size: 15), label: const Text('Share CSV report')),\n        const SizedBox(height: 8),\n        OutlinedButton.icon(onPressed: () => DocumentExportService.sharePdf(title: data.title, rows: [if (data.columns.isNotEmpty) data.columns, ...data.csvRows]), icon: const Icon(FontAwesomeIcons.filePdf, size: 15), label: const Text('Export / Share PDF')),\n        const SizedBox(height: 8),\n        OutlinedButton.icon(onPressed: () => DocumentExportService.printPdf(title: data.title, rows: [if (data.columns.isNotEmpty) data.columns, ...data.csvRows]), icon: const Icon(FontAwesomeIcons.print, size: 15), label: const Text('Print report')),
       ]),
     );
   }
