@@ -35,7 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 22),
             const Text('SHOP PROFILE', style: TextStyle(fontSize: 10, letterSpacing: 1.5, color: AppColors.muted, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
-            _SettingTile(icon: FontAwesomeIcons.store, title: 'Shop profile', subtitle: 'Update shop name, owner and contact details', onTap: () => _open(context, const ShopProfileScreen())),
+            _SettingTile(icon: FontAwesomeIcons.store, title: 'Shop profile', subtitle: 'Update shop name, owner and contact details', onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const ShopProfileScreen())); await _loadShopName(); }),
             _SettingTile(icon: FontAwesomeIcons.bell, title: 'Reminders', subtitle: 'Delivery, payment and personal reminders', onTap: () => _open(context, const RemindersScreen())),
             const SizedBox(height: 22),
             const Text('PREFERENCES', style: TextStyle(fontSize: 10, letterSpacing: 1.5, color: AppColors.muted, fontWeight: FontWeight.w900)),
