@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../measurements/screens/measurement_list_screen.dart';
+import '../../measurements/screens/measurement_form_screen.dart';
+import '../models/customer.dart';
+import '../services/customer_store.dart';
+import 'customer_form_screen.dart';
+
+class CustomerDetailsScreen extends StatefulWidget {
+  const CustomerDetailsScreen({super.key, required this.customerId});
+  final String customerId;
+  @override
+  State<CustomerDetailsScreen> createState() => _CustomerDetailsScreenState();
+}
+
+class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
+  Customer? get _customer => CustomerStore.instance.find(widget.customerId);
+
+  Future<void> _edit() async {
+    final customer = _customer;
+    if (customer == null) return;
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => CustomerFormScreen(customer: customer)));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _addMeasurement() async {
+    final customer = _customer;
+    if (customer == null) return;
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => MeasurementFormScreen(customerId: customer.id)));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _delete() async {
+    final customer = _customer;
+    if (customer == null) return;
+    final confirm = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (context) => Padding(
+        padding: const EdgeInsets.fromLTRB(22, 24, 22, 28),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Delete customer?', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 9),
+          const Text('This removes the customer and their in-memory measurement profiles from this session. This action cannot be undone.', style: TextStyle(color: AppColors.muted, fontSize: 12, height: 1.5)),
+          const SizedBox(height: 20),
+          Row(children: [
+            Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel'))),
+            const SizedBox(width: 10),
+            Expanded(child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: AppColors.danger), onPressed: () => Navigator.pop(context, true), child: const Text('Delete'))),
+          ]),
+        ]),
+      ),
+    );
+    if (confirm == true && mounted) {
+      CustomerStore.instance.deleteCustomer(customer);
+      Navigator.pop(context, true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final customer = _customer;
+    if (customer == null) return const Scaffold(body: Center(child: Text('Customer not found')));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Customer details', style: TextStyle(fontWeight: FontWeight.w900)), actions: [
+        IconButton(onPressed: _edit, icon: const Icon(FontAwesomeIcons.penToSquare, size: 17, color: AppColors.brown)),
+        IconButton(onPressed: _delete, icon: const Icon(FontAwesomeIcons.trashCan, size: 16, color: AppColors.danger)),
+      ]),
+      body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 30), children: [
+        Container(padding: const EdgeInsets.all(19), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(22), border: Border.all(color: AppColors.border)), child: Column(children: [
+          Container(width: 68, height: 68, alignment: Alignment.center, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .6), shape: BoxShape.circle), child: Text(customer.name[0].toUpperCase(), style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w900, color: AppColors.brown))),
+          const SizedBox(height: 12),
+          Text(customer.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 5),
+          Text(customer.id, style: const TextStyle(fontSize: 10, color: AppColors.muted, letterSpacing: 1)),
+          const SizedBox(height: 16),
+          const Divider(),
+          _info(FontAwesomeIcons.phone, customer.phone),
+          if (customer.email.isNotEmpty) _info(FontAwesomeIcons.envelope, customer.email),
+          if (customer.address.isNotEmpty) _info(FontAwesomeIcons.locationDot, customer.address),
+          if (customer.notes.isNotEmpty) _info(FontAwesomeIcons.noteSticky, customer.notes),
+        ])),
+        const SizedBox(height: 22),
+        Row(children: [
+          const Expanded(child: Text('Measurement profiles', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900))),
+          Text('${customer.measurements.length} saved', style: const TextStyle(fontSize: 10, color: AppColors.muted)),
+        ]),
+        const SizedBox(height: 12),
+        AppButton(label: 'Add measurement profile', onPressed: _addMeasurement, icon: const Icon(FontAwesomeIcons.rulerCombined, size: 14, color: Colors.white)),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: () async {
+            await Navigator.push(context, MaterialPageRoute(builder: (_) => MeasurementListScreen(customerId: customer.id)));
+            if (mounted) setState(() {});
+          },
+          icon: const Icon(FontAwesomeIcons.list, size: 14),
+          label: const Text('View measurement history'),
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.brown, side: const BorderSide(color: AppColors.border), minimumSize: const Size.fromHeight(48)),
+        ),
+        if (customer.measurements.isEmpty) const Padding(padding: EdgeInsets.only(top: 25), child: Text('No measurement profiles added yet.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted, fontSize: 12))),
+      ]),
+    );
+  }
+
+  Widget _info(IconData icon, String value) => Padding(padding: const EdgeInsets.only(top: 12), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Icon(icon, size: 13, color: AppColors.muted),
+    const SizedBox(width: 11),
+    Expanded(child: Text(value, style: const TextStyle(fontSize: 12, color: AppColors.deepBrown))),
+  ]));
+}

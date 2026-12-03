@@ -3,6 +3,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../core/services/preferences_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/section_heading.dart';
+import '../../customers/screens/customer_list_screen.dart';
+import '../../customers/services/customer_store.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -76,21 +78,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     mainAxisSpacing: 11,
                     crossAxisSpacing: 11,
                     childAspectRatio: 1.55,
-                    children: const [
-                      _OverviewCard(icon: FontAwesomeIcons.clipboardList, label: 'Total orders', value: '—', tone: AppColors.brown),
-                      _OverviewCard(icon: FontAwesomeIcons.userGroup, label: 'Customers', value: '—', tone: AppColors.olive),
-                      _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '—', tone: AppColors.mutedBrown),
-                      _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '—', tone: AppColors.deepBrown),
+                    children: [
+                      const _OverviewCard(icon: FontAwesomeIcons.clipboardList, label: 'Total orders', value: '—', tone: AppColors.brown),
+                      _OverviewCard(icon: FontAwesomeIcons.userGroup, label: 'Customers', value: CustomerStore.instance.customers.length.toString(), tone: AppColors.olive),
+                      const _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '—', tone: AppColors.mutedBrown),
+                      const _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '—', tone: AppColors.deepBrown),
                     ],
                   ),
                   const SizedBox(height: 25),
                   const SectionHeading(title: 'Quick actions', subtitle: 'These modules will become available in upcoming phases.'),
                   const SizedBox(height: 13),
-                  const Wrap(spacing: 10, runSpacing: 10, children: [
-                    _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Add customer'),
-                    _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
-                    _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order'),
-                    _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar'),
+                  Wrap(spacing: 10, runSpacing: 10, children: [
+                    _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Customers', onTap: _openCustomers),
+                    const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
+                    const _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order'),
+                    const _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar'),
                   ]),
                   const SizedBox(height: 24),
                   Container(
@@ -109,6 +111,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       );
+  void _openCustomers() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerListScreen()));
+    if (mounted) setState(() {});
+  }
+
   Widget _buildBottomNavigation() {
     const items = [
       (FontAwesomeIcons.house, 'Home'),
@@ -131,7 +138,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             borderRadius: BorderRadius.circular(14),
             onTap: () {
               setState(() => _selectedTab = index);
-              if (index == 4) {
+              if (index == 1) {
+                _openCustomers();
+              } else if (index == 4) {
                 widget.onOpenSettings();
               } else if (index != 0) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -178,14 +187,17 @@ class _OverviewCard extends StatelessWidget {
             Text(label, style: const TextStyle(fontSize: 10, color: AppColors.muted)),
           ]),
         ]),
-      );
+      ));
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction({required this.icon, required this.title});
-  final IconData icon; final String title;
+  const _QuickAction({required this.icon, required this.title, this.onTap});
+  final IconData icon; final String title; final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(16),
+    child: Container(
         width: 150,
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
