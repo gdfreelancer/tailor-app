@@ -14,6 +14,8 @@ class MeasurementUnitScreen extends StatefulWidget {
 
 class _MeasurementUnitScreenState extends State<MeasurementUnitScreen> {
   String _unit = 'in';
+  @override void initState() { super.initState(); _loadSelection(); }
+  Future<void> _loadSelection() async { final value = await PreferencesService().read<String>('measurementUnit'); if (mounted && value != null) setState(() => _unit = value); }
   Future<void> _continue() async {
     await PreferencesService().saveAll({'measurementUnit': _unit});
     if (!mounted) return;

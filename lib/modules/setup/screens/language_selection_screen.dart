@@ -14,6 +14,8 @@ class LanguageSelectionScreen extends StatefulWidget {
 
 class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   String _selected = 'en';
+  @override void initState() { super.initState(); _loadSelection(); }
+  Future<void> _loadSelection() async { final value = await PreferencesService().read<String>('language'); if (mounted && value != null) setState(() => _selected = value); }
   final _languages = const [('en','English','English'),('hi','हिन्दी','Hindi'),('gu','ગુજરાતી','Gujarati')];
 
   Future<void> _continue() async {

@@ -14,6 +14,8 @@ class CurrencySelectionScreen extends StatefulWidget {
 
 class _CurrencySelectionScreenState extends State<CurrencySelectionScreen> {
   String _selected = 'INR';
+  @override void initState() { super.initState(); _loadSelection(); }
+  Future<void> _loadSelection() async { final value = await PreferencesService().read<String>('currency'); if (mounted && value != null) setState(() => _selected = value); }
   final _currencies = const [('INR','₹','Indian Rupee'),('USD','$','US Dollar'),('AED','د.إ','UAE Dirham'),('GBP','£','British Pound'),('EUR','€','Euro')];
 
   Future<void> _continue() async {
