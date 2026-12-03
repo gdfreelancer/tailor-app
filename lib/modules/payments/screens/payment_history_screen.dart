@@ -32,7 +32,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                   leading: CircleAvatar(
                     backgroundColor: AppColors.background,
-                    child: Icon(
+                    child: FaIcon(
                       isRefund ? FontAwesomeIcons.arrowRotateLeft : FontAwesomeIcons.wallet,
                       color: isRefund ? AppColors.danger : AppColors.olive,
                       size: 14,
