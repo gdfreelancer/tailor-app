@@ -43,6 +43,7 @@ class ReportService {
     final allOrders = OrderStore.instance.orders;
     final List<ReportRow> rows = [];
     final List<List<String>> csv = [];
+    List<String> columns = [];
     String title = '';
     String summary = '';
     switch (kind) {
@@ -102,7 +103,6 @@ class ReportService {
         summary = '${members.length} staff members';
         for (final s in members) { rows.add(ReportRow(s.name, s.isActive ? 'Active' : 'Inactive', subtitle: '${s.role} • ${s.presentDays} attendance days')); csv.add([s.name, s.role, s.phone, s.isActive ? 'Active' : 'Inactive', s.presentDays.toString()]); }
     }
-    final cols = csv.isEmpty ? ['Details'] : (kind == ReportKind.orders ? ['Status', 'Count'] : kind == ReportKind.profitLoss ? ['Metric', 'Amount'] : []);
-    return ReportData(title: title, summary: summary, rows: rows, columns: cols, csvRows: csv);
+    return ReportData(title: title, summary: summary, rows: rows, columns: columns, csvRows: csv);
   }
 }
