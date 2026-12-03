@@ -7,6 +7,7 @@ import '../../payments/services/payment_store.dart';
 import '../models/shop_reminder.dart';
 import '../services/reminder_store.dart';
 import 'reminder_form_screen.dart';
+import '../../orders/screens/order_details_screen.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -70,7 +71,8 @@ class _RemindersScreenState extends State<RemindersScreen> {
   Widget _heading(String title, int count, Color color) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Row(children: [Expanded(child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900))), Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4), decoration: BoxDecoration(color: color.withValues(alpha:.12), borderRadius: BorderRadius.circular(20)), child: Text(count.toString(), style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w900)))]));
   Widget _empty(String text) => Container(margin: const EdgeInsets.only(bottom: 4), padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)), child: Text(text, style: const TextStyle(fontSize: 11, color: AppColors.muted)));
   Widget _orderTile(dynamic order, String subtitle, Color color) => Container(margin: const EdgeInsets.only(bottom: 8), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)), child: ListTile(
-    dense: true, leading: Icon(FontAwesomeIcons.scissors, color: color, size: 15), title: Text(OrderStore.instance.customerName(order.customerId), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)), subtitle: Text('${order.id} • §subtitle', style: const TextStyle(fontSize: 10)), trailing: const Icon(FontAwesomeIcons.chevronRight, size: 11),
+    dense: true, leading: Icon(FontAwesomeIcons.scissors, color: color, size: 15), title: Text(OrderStore.instance.customerName(order.customerId), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)), subtitle: Text('${order.id} • $subtitle', style: const TextStyle(fontSize: 10)), trailing: const Icon(FontAwesomeIcons.chevronRight, size: 11),
+    onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => OrderDetailsScreen(orderId: order.id))); if (mounted) setState(() {}); },
   ));
   Widget _customTile(ShopReminder reminder) => Container(margin: const EdgeInsets.only(bottom: 8), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)), child: ListTile(
     dense: true, leading: Icon(reminder.isCompleted ? FontAwesomeIcons.circleCheck : FontAwesomeIcons.bell, color: reminder.isCompleted ? AppColors.olive : AppColors.brown, size: 15),

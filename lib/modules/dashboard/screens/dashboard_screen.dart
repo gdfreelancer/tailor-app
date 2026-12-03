@@ -18,6 +18,7 @@ import '../../inventory/screens/inventory_dashboard_screen.dart';
 import '../../staff/screens/staff_dashboard_screen.dart';
 import '../../reports/screens/reports_dashboard_screen.dart';
 import '../../reminders/screens/reminders_screen.dart';
+import '../../settings/screens/settings_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -57,7 +58,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Text(_shopName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
                     ])),
                     InkWell(
-                      onTap: widget.onOpenSettings,
+                      onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())); await _loadShop(); },
                       borderRadius: BorderRadius.circular(16),
                       child: Container(width: 46, height: 46, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)), child: const Icon(FontAwesomeIcons.gear, size: 18, color: AppColors.deepBrown)),
                     ),

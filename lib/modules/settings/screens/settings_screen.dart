@@ -26,10 +26,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(color: AppColors.deepBrown, borderRadius: BorderRadius.circular(22)),
-              child: const Row(children: [
-                Icon(FontAwesomeIcons.shop, color: Color(0xFFEAD6C2), size: 25),
-                SizedBox(width: 14),
-                Expanded(child: Text('Tailor Wala\nPersonalize your shop workspace', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, height: 1.5))),
+              child: Row(children: [
+                const Icon(FontAwesomeIcons.shop, color: Color(0xFFEAD6C2), size: 25),
+                const SizedBox(width: 14),
+                Expanded(child: Text('$_shopName\nPersonalize your shop workspace', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, height: 1.5))),
               ]),
             ),
             const SizedBox(height: 22),
