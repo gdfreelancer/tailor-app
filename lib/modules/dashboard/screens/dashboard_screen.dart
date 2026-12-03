@@ -15,7 +15,7 @@ import '../../payments/screens/payment_hub_screen.dart';
 import '../../inventory/services/inventory_store.dart';
 import '../../staff/services/staff_store.dart';
 import '../../inventory/screens/inventory_dashboard_screen.dart';
-import '../../staff/screens/staff_dashboard_screen.dart';
+import '../../staff/screens/staff_dashboard_screen.dart';\nimport '../../reports/screens/reports_dashboard_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -110,7 +110,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
                     _QuickAction(icon: FontAwesomeIcons.receipt, title: 'Expenses', onTap: _openFinances),
                     _QuickAction(icon: FontAwesomeIcons.boxesStacked, title: 'Inventory', onTap: _openInventory),
-                    _QuickAction(icon: FontAwesomeIcons.userGroup, title: 'Staff', onTap: _openStaff),
+                    _QuickAction(icon: FontAwesomeIcons.userGroup, title: 'Staff', onTap: _openStaff),\n                    _QuickAction(icon: FontAwesomeIcons.chartPie, title: 'Reports', onTap: _openReports),
                   ]),
                   const SizedBox(height: 24),
                   Container(
@@ -151,7 +151,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _openInventory() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const InventoryDashboardScreen())); if (mounted) setState(() {}); }
   void _openStaff() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const StaffDashboardScreen())); if (mounted) setState(() {}); }
 
-  void _openFinances() async {
+  void _openReports() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsDashboardScreen())); if (mounted) setState(() {}); }\n\n  void _openFinances() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const PaymentHubScreen()));
     if (mounted) setState(() {});
   }
