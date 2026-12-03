@@ -50,11 +50,11 @@ class _OrderListScreenState extends State<OrderListScreen> {
     appBar: AppBar(title: const Text('Orders', style: TextStyle(fontWeight: FontWeight.w900)), actions: [
       Padding(padding: const EdgeInsets.only(right: 18), child: Center(child: Text('${OrderStore.instance.orders.length} total', style: const TextStyle(fontSize: 11, color: AppColors.muted)))),
     ]),
-    floatingActionButton: FloatingActionButton.extended(onPressed: _add, backgroundColor: AppColors.brown, foregroundColor: Colors.white, icon: const Icon(FontAwesomeIcons.plus, size: 14), label: const Text('New order')),
+    floatingActionButton: FloatingActionButton.extended(onPressed: _add, backgroundColor: AppColors.brown, foregroundColor: Colors.white, icon: const FaIcon(FontAwesomeIcons.plus, size: 14), label: const Text('New order')),
     body: Column(children: [
       Padding(padding: const EdgeInsets.fromLTRB(20, 4, 20, 13), child: TextField(
         controller: _search, onChanged: (_) => setState(() {}),
-        decoration: InputDecoration(hintText: 'Search order, customer or garment', prefixIcon: const Icon(FontAwesomeIcons.magnifyingGlass, size: 14), suffixIcon: _search.text.isEmpty ? null : IconButton(onPressed: () { _search.clear(); setState(() {}); }, icon: const Icon(FontAwesomeIcons.xmark, size: 14))),
+        decoration: InputDecoration(hintText: 'Search order, customer or garment', prefixIcon: const FaIcon(FontAwesomeIcons.magnifyingGlass, size: 14), suffixIcon: _search.text.isEmpty ? null : IconButton(onPressed: () { _search.clear(); setState(() {}); }, icon: const FaIcon(FontAwesomeIcons.xmark, size: 14))),
       )),
       SizedBox(height: 42, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 20), children: [
         'All', ...orderStatuses
@@ -74,12 +74,12 @@ class _OrderListScreenState extends State<OrderListScreen> {
       const SizedBox(height: 8),
       Expanded(child: _filtered.isEmpty
         ? Center(child: Padding(padding: const EdgeInsets.all(30), child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(FontAwesomeIcons.clipboardList, size: 34, color: AppColors.taupe),
+            const FaIcon(FontAwesomeIcons.clipboardList, size: 34, color: AppColors.taupe),
             const SizedBox(height: 13),
             Text(_search.text.isEmpty && _filter == 'All' ? 'No orders yet' : 'No matching orders', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
             const Text('Create an order to track garments, fittings and delivery.', textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: AppColors.muted)),
-            if (_search.text.isEmpty && _filter == 'All') ...[const SizedBox(height: 16), OutlinedButton.icon(onPressed: _add, icon: const Icon(FontAwesomeIcons.plus, size: 12), label: const Text('Create first order'))],
+            if (_search.text.isEmpty && _filter == 'All') ...[const SizedBox(height: 16), OutlinedButton.icon(onPressed: _add, icon: const FaIcon(FontAwesomeIcons.plus, size: 12), label: const Text('Create first order'))],
           ])))
         : ListView.separated(padding: const EdgeInsets.fromLTRB(20, 4, 20, 100), itemCount: _filtered.length,
           separatorBuilder: (_, __) => const SizedBox(height: 10),
@@ -102,13 +102,13 @@ class _OrderListScreenState extends State<OrderListScreen> {
                 Text(order.items.map((item) => '${item.garment} × ${item.quantity}').join('  •  '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, color: AppColors.muted)),
                 const SizedBox(height: 12),
                 Row(children: [
-                  const Icon(FontAwesomeIcons.calendarDays, size: 11, color: AppColors.muted),
+                  const FaIcon(FontAwesomeIcons.calendarDays, size: 11, color: AppColors.muted),
                   const SizedBox(width: 5),
                   Text('Due ${_date(order.deliveryDate)}', style: const TextStyle(fontSize: 10, color: AppColors.muted)),
                   const Spacer(),
                   Text('₹${order.total.toStringAsFixed(0)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900)),
                   const SizedBox(width: 10),
-                  const Icon(FontAwesomeIcons.chevronRight, size: 11, color: AppColors.taupe),
+                  const FaIcon(FontAwesomeIcons.chevronRight, size: 11, color: AppColors.taupe),
                 ]),
               ])),
             ));

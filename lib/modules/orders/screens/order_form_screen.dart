@@ -112,7 +112,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
         ),
         if (customers.isEmpty) const Padding(padding: EdgeInsets.only(top: 8), child: Text('Add a customer before creating an order.', style: TextStyle(color: AppColors.danger, fontSize: 11))),
         const SizedBox(height: 24),
-        Row(children: [Expanded(child: _heading('Garment items', 'Add one or more garments')), TextButton.icon(onPressed: () => _addItem(), icon: const Icon(FontAwesomeIcons.plus, size: 12), label: const Text('Add item'))]),
+        Row(children: [Expanded(child: _heading('Garment items', 'Add one or more garments')), TextButton.icon(onPressed: () => _addItem(), icon: const FaIcon(FontAwesomeIcons.plus, size: 12), label: const Text('Add item'))]),
         if (_items.isEmpty) _emptyItems() else ..._items.map((item) => _itemCard(item)),
         const SizedBox(height: 22),
         _heading('Pricing', 'Set order amount and advance collected'),
@@ -128,11 +128,11 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
         InkWell(onTap: _chooseDate, borderRadius: BorderRadius.circular(16), child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
-          child: Row(children: [const Icon(FontAwesomeIcons.calendarDays, color: AppColors.brown, size: 16), const SizedBox(width: 12), Expanded(child: Text(_formatDate(_deliveryDate), style: const TextStyle(fontWeight: FontWeight.w800))), const Icon(FontAwesomeIcons.chevronDown, size: 12, color: AppColors.muted)]),
+          child: Row(children: [const FaIcon(FontAwesomeIcons.calendarDays, color: AppColors.brown, size: 16), const SizedBox(width: 12), Expanded(child: Text(_formatDate(_deliveryDate), style: const TextStyle(fontWeight: FontWeight.w800))), const FaIcon(FontAwesomeIcons.chevronDown, size: 12, color: AppColors.muted)]),
         )),
         const SizedBox(height: 22),
         _heading('Extra details', 'Keep design references and instructions together'),
-        TextFormField(controller: _photo, decoration: const InputDecoration(labelText: 'Reference photo URL (optional)', prefixIcon: Icon(FontAwesomeIcons.image, size: 15))),
+        TextFormField(controller: _photo, decoration: const InputDecoration(labelText: 'Reference photo URL (optional)', prefixIcon: FaIcon(FontAwesomeIcons.image, size: 15))),
         const SizedBox(height: 11),
         TextFormField(controller: _notes, minLines: 3, maxLines: 5, decoration: const InputDecoration(labelText: 'Order notes / design instructions', alignLabelWithHint: true)),
         const SizedBox(height: 24),
@@ -159,15 +159,15 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
     margin: const EdgeInsets.only(bottom: 9), padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(17), border: Border.all(color: AppColors.border)),
     child: Row(children: [
-      Container(width: 40, height: 40, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .5), borderRadius: BorderRadius.circular(12)), child: const Icon(FontAwesomeIcons.shirt, color: AppColors.brown, size: 16)),
+      Container(width: 40, height: 40, decoration: BoxDecoration(color: AppColors.sand.withValues(alpha: .5), borderRadius: BorderRadius.circular(12)), child: const FaIcon(FontAwesomeIcons.shirt, color: AppColors.brown, size: 16)),
       const SizedBox(width: 11),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(item.garment, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900)),
         Text('Qty ${item.quantity}  •  ₹${item.unitPrice.toStringAsFixed(0)} each  •  ₹${item.total.toStringAsFixed(0)}', style: const TextStyle(fontSize: 10, color: AppColors.muted)),
         if (item.measurementProfileId != null) const Text('Measurement linked', style: TextStyle(fontSize: 9, color: AppColors.olive, fontWeight: FontWeight.w700)),
       ])),
-      IconButton(onPressed: () => _addItem(item), icon: const Icon(FontAwesomeIcons.penToSquare, size: 14, color: AppColors.brown)),
-      IconButton(onPressed: () => setState(() => _items.removeWhere((entry) => entry.id == item.id)), icon: const Icon(FontAwesomeIcons.trashCan, size: 14, color: AppColors.danger)),
+      IconButton(onPressed: () => _addItem(item), icon: const FaIcon(FontAwesomeIcons.penToSquare, size: 14, color: AppColors.brown)),
+      IconButton(onPressed: () => setState(() => _items.removeWhere((entry) => entry.id == item.id)), icon: const FaIcon(FontAwesomeIcons.trashCan, size: 14, color: AppColors.danger)),
     ]),
   );
 
