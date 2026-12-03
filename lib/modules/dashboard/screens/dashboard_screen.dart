@@ -107,7 +107,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   const SizedBox(height: 13),
                   Wrap(spacing: 10, runSpacing: 10, children: [
                     _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Customers', onTap: _openCustomers),
-                    const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements', onTap: _openMeasurements),
+                    _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements', onTap: _openMeasurements),
                     _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
                     _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
                     _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
