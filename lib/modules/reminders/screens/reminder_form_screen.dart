@@ -28,7 +28,7 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
       const SizedBox(height: 13),
       TextFormField(controller: _note, maxLines: 3, decoration: const InputDecoration(labelText: 'Notes (optional)')),
       const SizedBox(height: 18),
-      _choice(FontAwesomeIcons.calendarDays, 'Date', ${_date.day.toString().padLeft(2,'0')}/${_date.month.toString().padLeft(2,'0')}/${_date.year}, () async {
+      _choice(FontAwesomeIcons.calendarDays, 'Date', '${_date.day.toString().padLeft(2,'0')}/${_date.month.toString().padLeft(2,'0')}/${_date.year}', () async {
         final value = await showDatePicker(context: context, initialDate: _date.isBefore(DateTime.now()) ? DateTime.now() : _date, firstDate: DateTime.now(), lastDate: DateTime.now().add(const Duration(days: 3650)));
         if (value != null) setState(() => _date = value);
       }),

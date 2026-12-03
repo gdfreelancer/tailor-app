@@ -29,7 +29,7 @@ class _DeliveryDetailsScreenState extends State<DeliveryDetailsScreen>{
    const SizedBox(height:16),const Text('Delivery date history',style:TextStyle(fontWeight:FontWeight.w900,fontSize:15)),
    if(o.deliveryHistory.isEmpty)const Padding(padding:EdgeInsets.symmetric(vertical:10),child:Text('No date changes recorded.',style:TextStyle(color:AppColors.muted,fontSize:11)))
    else ...o.deliveryHistory.map((e)=>ListTile(dense:true,leading:const Icon(FontAwesomeIcons.clockRotateLeft,size:13,color:AppColors.brown),title:Text(date(e.newDate),style:const TextStyle(fontWeight:FontWeight.w800,fontSize:12)),subtitle:Text('Previously '+date(e.previousDate)+' • '+date(e.changedAt),style:const TextStyle(fontSize:10)))),
-   const SizedBox(height:18),if(o.status!='Delivered'&&o.status!='Cancelled')ElevatedButton.icon(onPressed:()=>reschedule(o),icon:const Icon(FontAwesomeIcons.calendarPen,size:14),label:const Text('Reschedule delivery')),
+   const SizedBox(height:18),if(o.status!='Delivered'&&o.status!='Cancelled')ElevatedButton.icon(onPressed:()=>reschedule(o),icon:const Icon(FontAwesomeIcons.calendarDays,size:14),label:const Text('Reschedule delivery')),
    OutlinedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>OrderDetailsScreen(orderId:o.id))),icon:const Icon(FontAwesomeIcons.fileLines,size:14),label:const Text('Open full order details')),
   ]));
  }
