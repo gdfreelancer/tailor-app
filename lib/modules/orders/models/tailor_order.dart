@@ -25,6 +25,13 @@ class OrderStatusEntry {
   final String note;
 }
 
+class DeliveryDateEntry {
+  DeliveryDateEntry({required this.previousDate, required this.newDate, DateTime? changedAt}) : changedAt = changedAt ?? DateTime.now();
+  final DateTime previousDate;
+  final DateTime newDate;
+  final DateTime changedAt;
+}
+
 class TailorOrder {
   TailorOrder({
     required this.id,
@@ -38,8 +45,10 @@ class TailorOrder {
     this.referencePhoto = '',
     DateTime? createdAt,
     List<OrderStatusEntry>? timeline,
+    List<DeliveryDateEntry>? deliveryHistory,
   })  : createdAt = createdAt ?? DateTime.now(),
-        timeline = timeline ?? [OrderStatusEntry(status: status, at: DateTime.now())];
+        timeline = timeline ?? [OrderStatusEntry(status: status, at: DateTime.now())],
+        deliveryHistory = deliveryHistory ?? [];
 
   final String id;
   final String customerId;
@@ -52,6 +61,7 @@ class TailorOrder {
   String referencePhoto;
   final List<OrderGarmentItem> items;
   final List<OrderStatusEntry> timeline;
+  final List<DeliveryDateEntry> deliveryHistory;
 
   double get subtotal => items.fold(0, (sum, item) => sum + item.total);
   double get total => (subtotal - discount).clamp(0, double.infinity).toDouble();

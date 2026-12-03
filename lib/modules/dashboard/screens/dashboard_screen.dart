@@ -8,6 +8,7 @@ import '../../customers/services/customer_store.dart';
 import '../../orders/services/order_store.dart';
 import '../../orders/screens/order_list_screen.dart';
 import '../../orders/screens/order_form_screen.dart';
+import '../../calendar/screens/calendar_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -95,7 +96,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Customers', onTap: _openCustomers),
                     const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
                     const _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
-                    const _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar'),
+                    _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
                   ]),
                   const SizedBox(height: 24),
                   Container(
@@ -125,6 +126,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
       return;
     }
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderFormScreen()));
+    if (mounted) setState(() {});
+  }
+
+  void _openCalendar() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const CalendarScreen()));
     if (mounted) setState(() {});
   }
 
@@ -159,6 +165,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 _openCustomers();
               } else if (index == 2) {
                 _openOrders();
+              } else if (index == 3) {
+                _openCalendar();
               } else if (index == 4) {
                 widget.onOpenSettings();
               } else if (index != 0) {

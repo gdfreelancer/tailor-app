@@ -42,15 +42,24 @@ class OrderStore {
     required String notes,
     required String referencePhoto,
   }) {
+    if (order.deliveryDate.year != deliveryDate.year || order.deliveryDate.month != deliveryDate.month || order.deliveryDate.day != deliveryDate.day) {
+      reschedule(order, deliveryDate);
+    }
     order.items
       ..clear()
       ..addAll(items);
     order
-      ..deliveryDate = deliveryDate
       ..discount = discount
       ..advance = advance
       ..notes = notes
       ..referencePhoto = referencePhoto;
+  }
+
+  void reschedule(TailorOrder order, DateTime newDate) {
+    final oldDate = order.deliveryDate;
+    if (oldDate.year == newDate.year && oldDate.month == newDate.month && oldDate.day == newDate.day) return;
+    order.deliveryHistory.insert(0, DeliveryDateEntry(previousDate: oldDate, newDate: newDate));
+    order.deliveryDate = newDate;
   }
 
   void updateStatus(TailorOrder order, String status, {String note = ''}) {
