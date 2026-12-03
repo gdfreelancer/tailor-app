@@ -12,6 +12,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
+  int _selectedTab = 0;
   String _shopName = 'Your tailoring studio';
   String _ownerName = 'Welcome back';
 
@@ -27,7 +28,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
+        bottomNavigationBar: _buildBottomNavigation(),
+      body: SafeArea(
           child: CustomScrollView(
             slivers: [
               SliverPadding(
@@ -107,6 +109,59 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       );
+  Widget _buildBottomNavigation() {
+    const items = [
+      (FontAwesomeIcons.house, 'Home'),
+      (FontAwesomeIcons.users, 'Customers'),
+      (FontAwesomeIcons.scissors, 'Orders'),
+      (FontAwesomeIcons.calendarDays, 'Calendar'),
+      (FontAwesomeIcons.bars, 'More'),
+    ];
+    return Container(
+      padding: const EdgeInsets.fromLTRB(8, 10, 8, 18),
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.border)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: List.generate(items.length, (index) {
+          final selected = _selectedTab == index;
+          return InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () {
+              setState(() => _selectedTab = index);
+              if (index == 4) {
+                widget.onOpenSettings();
+              } else if (index != 0) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('${items[index].$2} will be available in an upcoming phase.')),
+                );
+                setState(() => _selectedTab = 0);
+              }
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+              decoration: BoxDecoration(
+                color: selected ? AppColors.sand.withValues(alpha: .55) : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(items[index].$1, size: 17, color: selected ? AppColors.brown : AppColors.muted),
+                  const SizedBox(height: 4),
+                  Text(items[index].$2, style: TextStyle(fontSize: 9, fontWeight: selected ? FontWeight.w800 : FontWeight.w600, color: selected ? AppColors.brown : AppColors.muted)),
+                ],
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
 }
 
 class _OverviewCard extends StatelessWidget {
