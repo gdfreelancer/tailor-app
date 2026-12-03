@@ -187,7 +187,7 @@ class _OverviewCard extends StatelessWidget {
             Text(label, style: const TextStyle(fontSize: 10, color: AppColors.muted)),
           ]),
         ]),
-      ));
+      );
 }
 
 class _QuickAction extends StatelessWidget {
@@ -206,5 +206,5 @@ class _QuickAction extends StatelessWidget {
           const SizedBox(width: 9),
           Expanded(child: Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700))),
         ]),
-      );
+      ));
 }
