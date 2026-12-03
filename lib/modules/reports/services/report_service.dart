@@ -84,10 +84,12 @@ class ReportService {
         for (final c in customers) { final count = OrderStore.instance.forCustomer(c.id).length; rows.add(ReportRow(c.name, count.toString(), subtitle: '${c.phone} • ${c.id}')); csv.add([c.id, c.name, c.phone, c.createdAt.toIso8601String(), count.toString()]); }
         break;
       case ReportKind.expenses:
-        title = 'Expense report'; columns = ['Title','Category','Method','Date','Amount'];
+        title = 'Expense report'; columns = ['Category','Total amount'];
         final total = expenses.fold<double>(0, (s, e) => s + e.amount);
         summary = _money(total);
-        for (final e in expenses) { rows.add(ReportRow(e.title, _money(e.amount), subtitle: '${e.category} • ${e.method}')); csv.add([e.title, e.category, e.method, e.date.toIso8601String(), e.amount.toStringAsFixed(2)]); }
+        final byCategory = <String, double>{};
+        for (final e in expenses) { byCategory.update(e.category, (value) => value + e.amount, ifAbsent: () => e.amount); }
+        for (final entry in byCategory.entries) { rows.add(ReportRow(entry.key, _money(entry.value), subtitle: 'Total recorded expenses in this category')); csv.add([entry.key, entry.value.toStringAsFixed(2)]); }
         break;
       case ReportKind.profitLoss:
         title = 'Profit & loss report'; columns = ['Metric','Amount'];
