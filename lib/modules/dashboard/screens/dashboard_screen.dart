@@ -12,6 +12,10 @@ import '../../calendar/screens/calendar_screen.dart';
 import '../../payments/services/payment_store.dart';
 import '../../expenses/services/expense_store.dart';
 import '../../payments/screens/payment_hub_screen.dart';
+import '../../inventory/services/inventory_store.dart';
+import '../../staff/services/staff_store.dart';
+import '../../inventory/screens/inventory_dashboard_screen.dart';
+import '../../staff/screens/staff_dashboard_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -91,6 +95,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '₹${PaymentStore.instance.totalCollected.toStringAsFixed(0)}', tone: AppColors.mutedBrown),
                       _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '₹${PaymentStore.instance.outstanding.toStringAsFixed(0)}', tone: AppColors.deepBrown),
                       _OverviewCard(icon: FontAwesomeIcons.receipt, label: 'Expenses', value: '₹${ExpenseStore.instance.total.toStringAsFixed(0)}', tone: AppColors.danger),
+                      _OverviewCard(icon: FontAwesomeIcons.boxesStacked, label: 'Stock items', value: InventoryStore.instance.items.length.toString(), tone: AppColors.olive),
+                      _OverviewCard(icon: FontAwesomeIcons.userGroup, label: 'Active staff', value: StaffStore.instance.activeMembers.length.toString(), tone: AppColors.brown),
                     ],
                   ),
                   const SizedBox(height: 25),
@@ -103,6 +109,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar', onTap: _openCalendar),
                     _QuickAction(icon: FontAwesomeIcons.wallet, title: 'Payments', onTap: _openFinances),
                     _QuickAction(icon: FontAwesomeIcons.receipt, title: 'Expenses', onTap: _openFinances),
+                    _QuickAction(icon: FontAwesomeIcons.boxesStacked, title: 'Inventory', onTap: _openInventory),
+                    _QuickAction(icon: FontAwesomeIcons.userGroup, title: 'Staff', onTap: _openStaff),
                   ]),
                   const SizedBox(height: 24),
                   Container(
@@ -139,6 +147,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const CalendarScreen()));
     if (mounted) setState(() {});
   }
+
+  void _openInventory() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const InventoryDashboardScreen())); if (mounted) setState(() {}); }
+  void _openStaff() async { await Navigator.push(context, MaterialPageRoute(builder: (_) => const StaffDashboardScreen())); if (mounted) setState(() {}); }
 
   void _openFinances() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const PaymentHubScreen()));

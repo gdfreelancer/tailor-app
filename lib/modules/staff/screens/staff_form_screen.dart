@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
+import '../models/staff_member.dart';
+import '../services/staff_store.dart';
+class StaffFormScreen extends StatefulWidget{const StaffFormScreen({super.key,this.member});final StaffMember? member;@override State<StaffFormScreen> createState()=>_StaffFormScreenState();}
+class _StaffFormScreenState extends State<StaffFormScreen>{
+ final _form=GlobalKey<FormState>();late final TextEditingController _name,_phone,_email,_rate,_notes;String _role='Tailor',_payType='Monthly';DateTime _joining=DateTime.now();bool _active=true;
+ @override void initState(){super.initState();final e=widget.member;_name=TextEditingController(text:e?.name??'');_phone=TextEditingController(text:e?.phone??'');_email=TextEditingController(text:e?.email??'');_rate=TextEditingController(text:(e?.payRate??0).toString());_notes=TextEditingController(text:e?.notes??'');_role=e?.role??'Tailor';_payType=e?.payType??'Monthly';_joining=e?.joiningDate??DateTime.now();_active=e?.isActive??true;}
+ @override void dispose(){for(final c in [_name,_phone,_email,_rate,_notes]){c.dispose();}super.dispose();}
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(widget.member==null?'Add staff member':'Edit staff member')),body:GestureDetector(behavior:HitTestBehavior.translucent,onTap:()=>FocusScope.of(context).unfocus(),child:Form(key:_form,child:ListView(padding:const EdgeInsets.all(20),children:[
+ TextFormField(controller:_name,decoration:const InputDecoration(labelText:'Full name'),validator:(v)=>v==null||v.trim().isEmpty?'Enter name':null),const SizedBox(height:12),
+ DropdownButtonFormField<String>(value:_role,decoration:const InputDecoration(labelText:'Role'),items:['Tailor','Master tailor','Cutting master','Helper','Embroiderer','Sales / Front desk','Delivery staff','Other'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>_role=v??'Other')),
+ const SizedBox(height:12),TextFormField(controller:_phone,keyboardType:TextInputType.phone,decoration:const InputDecoration(labelText:'Phone number'),validator:(v)=>v==null||v.trim().isEmpty?'Enter phone number':null),const SizedBox(height:12),TextFormField(controller:_email,keyboardType:TextInputType.emailAddress,decoration:const InputDecoration(labelText:'Email (optional)')),
+ const SizedBox(height:12),Row(children:[Expanded(child:DropdownButtonFormField<String>(value:_payType,decoration:const InputDecoration(labelText:'Pay basis'),items:['Monthly','Daily','Fixed'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>_payType=v??'Monthly'))),const SizedBox(width:10),Expanded(child:TextFormField(controller:_rate,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Pay amount',prefixText:'₹ '),validator:(v)=>double.tryParse(v??'')==null||double.parse(v!)<0?'Invalid amount':null))]),
+ const SizedBox(height:12),ListTile(contentPadding:EdgeInsets.zero,title:const Text('Joining date'),subtitle:Text('${_joining.day}/${_joining.month}/${_joining.year}'),trailing:const Icon(FontAwesomeIcons.calendarDays,size:15),onTap:()async{final d=await showDatePicker(context:context,initialDate:_joining,firstDate:DateTime(1980),lastDate:DateTime(2100));if(d!=null)setState(()=>_joining=d);}),
+ SwitchListTile(contentPadding:EdgeInsets.zero,value:_active,onChanged:(v)=>setState(()=>_active=v),title:const Text('Active staff member')),
+ const SizedBox(height:8),TextFormField(controller:_notes,minLines:2,maxLines:4,decoration:const InputDecoration(labelText:'Notes')),
+ const SizedBox(height:24),SizedBox(height:52,child:ElevatedButton(onPressed:_save,child:Text(widget.member==null?'Add staff member':'Save changes')))
+ ]))));
+ void _save(){if(!_form.currentState!.validate())return;final s=StaffStore.instance;final e=widget.member;if(e==null){s.add(name:_name.text.trim(),role:_role,phone:_phone.text.trim(),email:_email.text.trim(),payType:_payType,payRate:double.parse(_rate.text),joiningDate:_joining,notes:_notes.text.trim());}else{s.update(e,name:_name.text.trim(),role:_role,phone:_phone.text.trim(),email:_email.text.trim(),payType:_payType,payRate:double.parse(_rate.text),joiningDate:_joining,notes:_notes.text.trim(),isActive:_active);}Navigator.pop(context,true);}
+}

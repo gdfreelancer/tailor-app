@@ -5,10 +5,14 @@ import 'payment_dashboard_screen.dart';
 import 'payment_history_screen.dart';
 import '../../expenses/screens/expense_dashboard_screen.dart';
 import '../../settings/screens/settings_screen.dart';
+import '../../inventory/screens/inventory_dashboard_screen.dart';
+import '../../staff/screens/staff_dashboard_screen.dart';
 
 class PaymentHubScreen extends StatelessWidget{const PaymentHubScreen({super.key});@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Shop finances')),body:ListView(padding:const EdgeInsets.all(18),children:[
  _tile(context,'Payments & collections','Collect payments, refunds and track balances',FontAwesomeIcons.wallet,const PaymentDashboardScreen()),
  _tile(context,'Expenses','Record and review shop expenses',FontAwesomeIcons.receipt,const ExpenseDashboardScreen()),
+ _tile(context,'Inventory','Manage fabric, materials and stock levels',FontAwesomeIcons.boxesStacked,const InventoryDashboardScreen()),
+ _tile(context,'Staff','Manage team members and attendance',FontAwesomeIcons.userGroup,const StaffDashboardScreen()),
  _tile(context,'Transaction history','View every payment and refund',FontAwesomeIcons.clockRotateLeft,const PaymentHistoryScreen()),
  _tile(context,'Settings','Shop preferences and app settings',FontAwesomeIcons.gear,const SettingsScreen()),
  ]));}
