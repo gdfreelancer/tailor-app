@@ -33,11 +33,11 @@ class _RemindersScreenState extends State<RemindersScreen> {
     final pending = _paymentEnabled ? orders.where((o) => PaymentStore.instance.balanceFor(o) > 0).toList() : [];
     final custom = ReminderStore.instance.items;
     return Scaffold(
-      appBar: AppBar(title: const Text('Reminders', style: TextStyle(fontWeight: FontWeight.w900)), actions: [IconButton(onPressed: _openForm, icon: const Icon(FontAwesomeIcons.plus, size: 16, color: AppColors.brown))]),
-      floatingActionButton: FloatingActionButton.extended(onPressed: _openForm, backgroundColor: AppColors.brown, foregroundColor: Colors.white, icon: const Icon(FontAwesomeIcons.bell, size: 14), label: const Text('Add reminder')),
+      appBar: AppBar(title: const Text('Reminders', style: TextStyle(fontWeight: FontWeight.w900)), actions: [IconButton(onPressed: _openForm, icon: const FaIcon(FontAwesomeIcons.plus, size: 16, color: AppColors.brown))]),
+      floatingActionButton: FloatingActionButton.extended(onPressed: _openForm, backgroundColor: AppColors.brown, foregroundColor: Colors.white, icon: const FaIcon(FontAwesomeIcons.bell, size: 14), label: const Text('Add reminder')),
       body: !_loaded ? const Center(child: CircularProgressIndicator()) : ListView(padding: const EdgeInsets.fromLTRB(18,8,18,100), children: [
         Container(padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: AppColors.deepBrown, borderRadius: BorderRadius.circular(19)), child: Row(children: [
-          const Icon(FontAwesomeIcons.bell, color: Color(0xFFEAD6C2), size: 22), const SizedBox(width: 12),
+          const FaIcon(FontAwesomeIcons.bell, color: Color(0xFFEAD6C2), size: 22), const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Stay on top of your shop day', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14)),
             Text('${overdue.length} overdue • ${upcoming.length} upcoming • ${pending.length} pending payments', style: const TextStyle(color: Color(0xFFEAD6C2), fontSize: 10)),
@@ -71,11 +71,11 @@ class _RemindersScreenState extends State<RemindersScreen> {
   Widget _heading(String title, int count, Color color) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Row(children: [Expanded(child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900))), Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4), decoration: BoxDecoration(color: color.withValues(alpha:.12), borderRadius: BorderRadius.circular(20)), child: Text(count.toString(), style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w900)))]));
   Widget _empty(String text) => Container(margin: const EdgeInsets.only(bottom: 4), padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)), child: Text(text, style: const TextStyle(fontSize: 11, color: AppColors.muted)));
   Widget _orderTile(dynamic order, String subtitle, Color color) => Container(margin: const EdgeInsets.only(bottom: 8), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)), child: ListTile(
-    dense: true, leading: Icon(FontAwesomeIcons.scissors, color: color, size: 15), title: Text(OrderStore.instance.customerName(order.customerId), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)), subtitle: Text('${order.id} • $subtitle', style: const TextStyle(fontSize: 10)), trailing: const Icon(FontAwesomeIcons.chevronRight, size: 11),
+    dense: true, leading: FaIcon(FontAwesomeIcons.scissors, color: color, size: 15), title: Text(OrderStore.instance.customerName(order.customerId), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)), subtitle: Text('${order.id} • $subtitle', style: const TextStyle(fontSize: 10)), trailing: const FaIcon(FontAwesomeIcons.chevronRight, size: 11),
     onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => OrderDetailsScreen(orderId: order.id))); if (mounted) setState(() {}); },
   ));
   Widget _customTile(ShopReminder reminder) => Container(margin: const EdgeInsets.only(bottom: 8), decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)), child: ListTile(
-    dense: true, leading: Icon(reminder.isCompleted ? FontAwesomeIcons.circleCheck : FontAwesomeIcons.bell, color: reminder.isCompleted ? AppColors.olive : AppColors.brown, size: 15),
+    dense: true, leading: FaIcon(reminder.isCompleted ? FontAwesomeIcons.circleCheck : FontAwesomeIcons.bell, color: reminder.isCompleted ? AppColors.olive : AppColors.brown, size: 15),
     title: Text(reminder.title, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, decoration: reminder.isCompleted ? TextDecoration.lineThrough : null)),
     subtitle: Text('${_date(reminder.dueAt)} • ${TimeOfDay.fromDateTime(reminder.dueAt).format(context)}${reminder.note.isEmpty ? '' : ' • ${reminder.note}'}', maxLines: 2, style: const TextStyle(fontSize: 10)),
     trailing: PopupMenuButton<String>(onSelected: (v) { setState(() { if (v == 'toggle') ReminderStore.instance.toggle(reminder); if (v == 'delete') ReminderStore.instance.delete(reminder); }); }, itemBuilder: (_) => [PopupMenuItem(value: 'toggle', child: Text(reminder.isCompleted ? 'Reopen' : 'Mark complete')), const PopupMenuItem(value: 'delete', child: Text('Delete'))]),

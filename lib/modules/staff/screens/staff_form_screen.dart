@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../core/theme/app_colors.dart';
 import '../models/staff_member.dart';
 import '../services/staff_store.dart';
@@ -12,7 +13,7 @@ class _StaffFormScreenState extends State<StaffFormScreen>{
  DropdownButtonFormField<String>(value:_role,decoration:const InputDecoration(labelText:'Role'),items:['Tailor','Master tailor','Cutting master','Helper','Embroiderer','Sales / Front desk','Delivery staff','Other'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>_role=v??'Other')),
  const SizedBox(height:12),TextFormField(controller:_phone,keyboardType:TextInputType.phone,decoration:const InputDecoration(labelText:'Phone number'),validator:(v)=>v==null||v.trim().isEmpty?'Enter phone number':null),const SizedBox(height:12),TextFormField(controller:_email,keyboardType:TextInputType.emailAddress,decoration:const InputDecoration(labelText:'Email (optional)')),
  const SizedBox(height:12),Row(children:[Expanded(child:DropdownButtonFormField<String>(value:_payType,decoration:const InputDecoration(labelText:'Pay basis'),items:['Monthly','Daily','Fixed'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>_payType=v??'Monthly'))),const SizedBox(width:10),Expanded(child:TextFormField(controller:_rate,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Pay amount',prefixText:'₹ '),validator:(v)=>double.tryParse(v??'')==null||double.parse(v!)<0?'Invalid amount':null))]),
- const SizedBox(height:12),ListTile(contentPadding:EdgeInsets.zero,title:const Text('Joining date'),subtitle:Text('${_joining.day}/${_joining.month}/${_joining.year}'),trailing:Icon(FontAwesomeIcons.calendarDays,size:15),onTap:()async{final d=await showDatePicker(context:context,initialDate:_joining,firstDate:DateTime(1980),lastDate:DateTime(2100));if(d!=null)setState(()=>_joining=d);}),
+ const SizedBox(height:12),ListTile(contentPadding:EdgeInsets.zero,title:const Text('Joining date'),subtitle:Text('${_joining.day}/${_joining.month}/${_joining.year}'),trailing:FaIcon(FontAwesomeIcons.calendarDays,size:15),onTap:()async{final d=await showDatePicker(context:context,initialDate:_joining,firstDate:DateTime(1980),lastDate:DateTime(2100));if(d!=null)setState(()=>_joining=d);}),
  SwitchListTile(contentPadding:EdgeInsets.zero,value:_active,onChanged:(v)=>setState(()=>_active=v),title:const Text('Active staff member')),
  const SizedBox(height:8),TextFormField(controller:_notes,minLines:2,maxLines:4,decoration:const InputDecoration(labelText:'Notes')),
  const SizedBox(height:24),SizedBox(height:52,child:ElevatedButton(onPressed:_save,child:Text(widget.member==null?'Add staff member':'Save changes')))
