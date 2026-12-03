@@ -21,7 +21,7 @@ class DocumentExportService {
     return doc.save();
   }
   static Future<void> exportCsv(ReportData data) async {
-    final all = <List<String>>[['Report', data.title], ['Generated', DateTime.now().toIso8601String()], ...(data.columns.isEmpty ? <List<String>>[] : <List<String>>[data.columns]), ...data.csvRows];
+    final all = <List<String>>[['Report', data.title], ['Generated', DateTime.now().toIso8601String()], ...(data.columns.isEmpty ? <List<String>>[] : <List<String>>[data.columns]), ...(data.columns.isEmpty ? <List<String>>[] : <List<String>>[data.columns]), ...data.csvRows];
     final csv = all.map((r) => r.map(_escape).join(',')).join('\r\n');
     await Share.shareXFiles([XFile.fromData(Uint8List.fromList([0xEF,0xBB,0xBF,...utf8.encode(csv)]), name: '${_file(data.title)}.csv', mimeType: 'text/csv')], text: '${data.title} • Tailor Wala');
   }
