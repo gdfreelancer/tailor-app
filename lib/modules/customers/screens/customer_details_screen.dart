@@ -7,6 +7,8 @@ import '../../measurements/screens/measurement_form_screen.dart';
 import '../models/customer.dart';
 import '../services/customer_store.dart';
 import 'customer_form_screen.dart';
+import '../../orders/services/order_store.dart';
+import '../../orders/screens/order_details_screen.dart';
 
 class CustomerDetailsScreen extends StatefulWidget {
   const CustomerDetailsScreen({super.key, required this.customerId});
@@ -101,13 +103,46 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
           style: OutlinedButton.styleFrom(foregroundColor: AppColors.brown, side: const BorderSide(color: AppColors.border), minimumSize: const Size.fromHeight(48)),
         ),
         const SizedBox(height: 22),
-        const Text('Order history', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+        Row(children: [
+          const Expanded(child: Text('Order history', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900))),
+          Text('${OrderStore.instance.forCustomer(customer.id).length} orders', style: const TextStyle(fontSize: 10, color: AppColors.muted)),
+        ]),
         const SizedBox(height: 9),
-        _historyPlaceholder(FontAwesomeIcons.scissors, 'No orders yet', 'Customer orders will appear here when order management is introduced.'),
+        if (OrderStore.instance.forCustomer(customer.id).isEmpty)
+          _historyPlaceholder(FontAwesomeIcons.scissors, 'No orders yet', 'Orders created for this customer will appear here.')
+        else
+          ...OrderStore.instance.forCustomer(customer.id).map((order) => Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(color: AppColors.surface, borderRadius: BorderRadius.circular(15), child: InkWell(
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
+                await Navigator.push(context, MaterialPageRoute(builder: (_) => OrderDetailsScreen(orderId: order.id)));
+                if (mounted) setState(() {});
+              },
+              child: Padding(padding: const EdgeInsets.all(13), child: Row(children: [
+                const Icon(FontAwesomeIcons.scissors, color: AppColors.brown, size: 15),
+                const SizedBox(width: 10),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(order.id, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900)),
+                  Text(order.items.map((item) => item.garment).join(', '), style: const TextStyle(fontSize: 10, color: AppColors.muted)),
+                ])),
+                Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  Text('₹${order.total.toStringAsFixed(0)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900)),
+                  Text(order.status, style: const TextStyle(fontSize: 9, color: AppColors.olive)),
+                ]),
+              ])),
+            )),
+          )),
         const SizedBox(height: 18),
         const Text('Payment history', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
         const SizedBox(height: 9),
-        _historyPlaceholder(FontAwesomeIcons.wallet, 'No payments yet', 'Payments and outstanding balances will be linked to this customer in a later phase.'),
+        if (OrderStore.instance.forCustomer(customer.id).isEmpty)
+          _historyPlaceholder(FontAwesomeIcons.wallet, 'No payments yet', 'Advance and balance details will appear here when an order is created.')
+        else
+          ...OrderStore.instance.forCustomer(customer.id).map((order) => Padding(
+            padding: const EdgeInsets.only(bottom: 7),
+            child: _historyPlaceholder(FontAwesomeIcons.wallet, 'Order ${order.id}', 'Advance received ₹${order.advance.toStringAsFixed(0)}  •  Balance ₹${order.balance.toStringAsFixed(0)}'),
+          )),
         if (customer.measurements.isEmpty) const Padding(padding: EdgeInsets.only(top: 25), child: Text('No measurement profiles added yet.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted, fontSize: 12))),
       ]),
     );

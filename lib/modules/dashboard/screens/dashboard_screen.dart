@@ -5,6 +5,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/section_heading.dart';
 import '../../customers/screens/customer_list_screen.dart';
 import '../../customers/services/customer_store.dart';
+import '../../orders/services/order_store.dart';
+import '../../orders/screens/order_list_screen.dart';
+import '../../orders/screens/order_form_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onOpenSettings});
@@ -79,19 +82,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     crossAxisSpacing: 11,
                     childAspectRatio: 1.55,
                     children: [
-                      const _OverviewCard(icon: FontAwesomeIcons.clipboardList, label: 'Total orders', value: '—', tone: AppColors.brown),
+                      _OverviewCard(icon: FontAwesomeIcons.clipboardList, label: 'Total orders', value: OrderStore.instance.orders.length.toString(), tone: AppColors.brown),
                       _OverviewCard(icon: FontAwesomeIcons.userGroup, label: 'Customers', value: CustomerStore.instance.customers.length.toString(), tone: AppColors.olive),
-                      const _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '—', tone: AppColors.mutedBrown),
-                      const _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '—', tone: AppColors.deepBrown),
+                      _OverviewCard(icon: FontAwesomeIcons.wallet, label: 'Collected', value: '₹${OrderStore.instance.orders.fold<double>(0, (sum, order) => sum + order.advance).toStringAsFixed(0)}', tone: AppColors.mutedBrown),
+                      _OverviewCard(icon: FontAwesomeIcons.clock, label: 'Due payments', value: '₹${OrderStore.instance.orders.fold<double>(0, (sum, order) => sum + order.balance).toStringAsFixed(0)}', tone: AppColors.deepBrown),
                     ],
                   ),
                   const SizedBox(height: 25),
-                  const SectionHeading(title: 'Quick actions', subtitle: 'These modules will become available in upcoming phases.'),
+                  const SectionHeading(title: 'Quick actions', subtitle: 'Get to your daily shop tasks quickly.'),
                   const SizedBox(height: 13),
                   Wrap(spacing: 10, runSpacing: 10, children: [
                     _QuickAction(icon: FontAwesomeIcons.userPlus, title: 'Customers', onTap: _openCustomers),
                     const _QuickAction(icon: FontAwesomeIcons.rulerCombined, title: 'Measurements'),
-                    const _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order'),
+                    const _QuickAction(icon: FontAwesomeIcons.scissors, title: 'New order', onTap: _createOrder),
                     const _QuickAction(icon: FontAwesomeIcons.calendarDays, title: 'Calendar'),
                   ]),
                   const SizedBox(height: 24),
@@ -111,6 +114,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       );
+  void _openOrders() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderListScreen()));
+    if (mounted) setState(() {});
+  }
+
+  void _createOrder() async {
+    if (CustomerStore.instance.customers.isEmpty) {
+      _openCustomers();
+      return;
+    }
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderFormScreen()));
+    if (mounted) setState(() {});
+  }
+
   void _openCustomers() async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerListScreen()));
     if (mounted) setState(() {});
@@ -140,6 +157,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               setState(() => _selectedTab = index);
               if (index == 1) {
                 _openCustomers();
+              } else if (index == 2) {
+                _openOrders();
               } else if (index == 4) {
                 widget.onOpenSettings();
               } else if (index != 0) {
